@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="See how firewalls, VPNs, antivirus software, Wireshark, Nmap, and password managers work — explained step by step for beginners.">
+    <title>How It Works — CyberLens</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS riêng của dự án -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR DÙNG CHUNG ================= -->
+<nav class="navbar navbar-expand-lg cyber-navbar sticky-top" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="CyberLens home">
+            <span class="brand-mark"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i></span>
+            <span>CyberLens<span class="brand-cursor">_</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#tools">Tools</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="how-it-works.html">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex flex-column flex-lg-row gap-2 nav-actions">
+                <a href="login.html" class="btn btn-outline-accent">Login</a>
+                <a href="register.html" class="btn btn-accent">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ================= TIÊU ĐỀ TRANG ================= -->
+    <header class="page-hero">
+        <div class="container">
+            <p class="section-kicker">// VISUAL EXPLAINERS</p>
+            <h1 class="page-title">How It <span class="text-accent">Works</span></h1>
+            <p class="page-subtitle">
+                Follow each tool step by step. The diagrams and numbered cards show what happens to your data
+                behind the screen—without the jargon.
+            </p>
+
+            <!-- Liên kết nhanh đến từng công cụ -->
+            <nav class="tool-jump-links" aria-label="Jump to a tool">
+                <a href="#firewall">01 Firewall</a>
+                <a href="#vpn">02 VPN</a>
+                <a href="#antivirus">03 Antivirus</a>
+                <a href="#wireshark">04 Wireshark</a>
+                <a href="#nmap">05 Nmap</a>
+                <a href="#password-manager">06 Password Manager</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= 01. FIREWALL ================= -->
+    <section id="firewall" class="tool-detail" aria-labelledby="firewall-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <!-- Hình minh họa luồng dữ liệu -->
+                <div class="col-lg-5">
+                    <figure class="diagram-frame mb-0">
+                        <img src="images/diagram-firewall.jpg" class="img-fluid"
+                             alt="Diagram: a packet arrives, firewall rules are checked, then the packet is allowed or blocked">
+                        <figcaption class="diagram-badge">FIG. 01</figcaption>
+                    </figure>
+                </div>
+
+                <!-- Nội dung và các bước -->
+                <div class="col-lg-7">
+                    <p class="section-kicker">01 // FIREWALL</p>
+                    <h2 id="firewall-title" class="section-title">A security guard for network traffic</h2>
+                    <p class="section-text">
+                        A firewall sits between your network and the internet. It checks every packet against a
+                        set of rules and decides whether the packet should be allowed through.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">A packet arrives</h3>
+                                <p class="step-text">
+                                    A data packet reaches the firewall from the internet or from a device inside
+                                    your network.
+                                </p>
+                            </div>
+                            <i class="bi bi-box-arrow-in-right step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Rules are checked</h3>
+                                <p class="step-text">
+                                    The firewall compares the packet's address, port, and protocol with its
+                                    allow-and-block rules.
+                                </p>
+                            </div>
+                            <i class="bi bi-list-check step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Allow or block</h3>
+                                <p class="step-text">
+                                    Matching traffic is allowed. Suspicious traffic is blocked and the event may be
+                                    written to a log.
+                                </p>
+                            </div>
+                            <i class="bi bi-shield-check step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 02. VPN ================= -->
+    <section id="vpn" class="tool-detail tool-detail-alt" aria-labelledby="vpn-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <!-- Hình minh họa: đặt bên phải trên desktop -->
+                <div class="col-lg-5 order-lg-2">
+                    <figure class="diagram-frame mb-0">
+                        <img src="images/diagram-vpn.jpg" class="img-fluid"
+                             alt="Diagram: a device connects to a VPN, encrypts data, sends it through a tunnel, and reaches a server">
+                        <figcaption class="diagram-badge">FIG. 02</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7 order-lg-1">
+                    <p class="section-kicker">02 // VPN</p>
+                    <h2 id="vpn-title" class="section-title">A private tunnel through the internet</h2>
+                    <p class="section-text">
+                        A VPN (Virtual Private Network) protects data in transit. Your device encrypts traffic
+                        before it leaves, then sends it to a VPN server through a secure tunnel.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Connect</h3>
+                                <p class="step-text">
+                                    Your device contacts the VPN server and proves that it is allowed to connect.
+                                </p>
+                            </div>
+                            <i class="bi bi-plug step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Encrypt</h3>
+                                <p class="step-text">
+                                    Your data is encoded so anyone watching the network sees only ciphertext.
+                                </p>
+                            </div>
+                            <i class="bi bi-lock step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Travel through the tunnel</h3>
+                                <p class="step-text">
+                                    Encrypted packets cross the internet inside a protected tunnel between your
+                                    device and the VPN server.
+                                </p>
+                            </div>
+                            <i class="bi bi-arrow-left-right step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Reach the server</h3>
+                                <p class="step-text">
+                                    The VPN server decrypts the request and forwards it to the destination. The
+                                    destination sees the VPN server's address instead of yours.
+                                </p>
+                            </div>
+                            <i class="bi bi-globe2 step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 03. ANTIVIRUS ================= -->
+    <section id="antivirus" class="tool-detail" aria-labelledby="antivirus-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5">
+                    <figure class="diagram-frame mb-0">
+                        <img src="images/diagram-antivirus.jpg" class="img-fluid"
+                             alt="Diagram: an antivirus scans a file, checks it against known patterns, then quarantines or allows it">
+                        <figcaption class="diagram-badge">FIG. 03</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7">
+                    <p class="section-kicker">03 // ANTIVIRUS</p>
+                    <h2 id="antivirus-title" class="section-title">Looking for known and suspicious files</h2>
+                    <p class="section-text">
+                        Antivirus software checks files before they can harm your device. It combines known malware
+                        signatures with behavior analysis to catch new threats.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Scan a file</h3>
+                                <p class="step-text">
+                                    When a file is downloaded or opened, the antivirus reads its contents and
+                                    metadata.
+                                </p>
+                            </div>
+                            <i class="bi bi-file-earmark-medical step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Compare patterns</h3>
+                                <p class="step-text">
+                                    The file is compared with known malware signatures and checked for suspicious
+                                    behavior.
+                                </p>
+                            </div>
+                            <i class="bi bi-search step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Quarantine or allow</h3>
+                                <p class="step-text">
+                                    A malicious file is isolated or deleted. A clean file is allowed to run.
+                                </p>
+                            </div>
+                            <i class="bi bi-shield-exclamation step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 04. WIRESHARK ================= -->
+    <section id="wireshark" class="tool-detail tool-detail-alt" aria-labelledby="wireshark-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5 order-lg-2">
+                    <figure class="diagram-frame mb-0">
+                        <img src="images/diagram-wireshark.jpg" class="img-fluid"
+                             alt="Diagram: Wireshark captures network packets, decodes their protocols, and displays them for analysis">
+                        <figcaption class="diagram-badge">FIG. 04</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7 order-lg-1">
+                    <p class="section-kicker">04 // WIRESHARK</p>
+                    <h2 id="wireshark-title" class="section-title">Seeing the packets on the wire</h2>
+                    <p class="section-text">
+                        Wireshark is a packet analyzer. It records network traffic and translates raw bytes into
+                        readable protocols, addresses, and fields.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Choose an interface</h3>
+                                <p class="step-text">
+                                    You select the network card or connection you want to observe.
+                                </p>
+                            </div>
+                            <i class="bi bi-ethernet step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Capture packets</h3>
+                                <p class="step-text">
+                                    Wireshark records packets in real time as they travel across the connection.
+                                </p>
+                            </div>
+                            <i class="bi bi-record-circle step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Decode and analyze</h3>
+                                <p class="step-text">
+                                    Each packet is decoded into protocols such as TCP, DNS, or HTTP so you can spot
+                                    problems and patterns.
+                                </p>
+                            </div>
+                            <i class="bi bi-bar-chart-line step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 05. NMAP ================= -->
+    <section id="nmap" class="tool-detail" aria-labelledby="nmap-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5">
+                    <figure class="diagram-frame mb-0">
+                        <img src="images/diagram-nmap.jpg" class="img-fluid"
+                             alt="Diagram: Nmap sends probes to a host, collects replies, and maps open ports and services">
+                        <figcaption class="diagram-badge">FIG. 05</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7">
+                    <p class="section-kicker">05 // NMAP</p>
+                    <h2 id="nmap-title" class="section-title">Mapping what is exposed</h2>
+                    <p class="section-text">
+                        Nmap is a network discovery tool. Security teams use it to find live hosts, open ports,
+                        and running services—information that helps them see what an attacker could target.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Send probes</h3>
+                                <p class="step-text">
+                                    Nmap sends carefully crafted packets to hosts and ports you are allowed to test.
+                                </p>
+                            </div>
+                            <i class="bi bi-broadcast step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Collect responses</h3>
+                                <p class="step-text">
+                                    Replies, timeouts, and service banners reveal which ports are open and what
+                                    software may be listening.
+                                </p>
+                            </div>
+                            <i class="bi bi-inboxes step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Build a map</h3>
+                                <p class="step-text">
+                                    The results become a map of hosts, ports, and services that defenders can review.
+                                </p>
+                            </div>
+                            <i class="bi bi-map step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 06. PASSWORD MANAGER ================= -->
+    <section id="password-manager" class="tool-detail tool-detail-alt" aria-labelledby="password-manager-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5 order-lg-2">
+                    <figure class="diagram-frame mb-0">
+                        <img src="images/diagram-password-manager.jpg" class="img-fluid"
+                             alt="Diagram: a master password unlocks an encrypted vault, which stores and fills in passwords">
+                        <figcaption class="diagram-badge">FIG. 06</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7 order-lg-1">
+                    <p class="section-kicker">06 // PASSWORD MANAGER</p>
+                    <h2 id="password-manager-title" class="section-title">One vault, many strong passwords</h2>
+                    <p class="section-text">
+                        A password manager stores your login details in an encrypted vault. You remember one strong
+                        master password instead of reusing the same password everywhere.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Unlock the vault</h3>
+                                <p class="step-text">
+                                    You enter your master password, which unlocks access to your encrypted vault.
+                                </p>
+                            </div>
+                            <i class="bi bi-key step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Encrypt and store</h3>
+                                <p class="step-text">
+                                    Each password is encrypted before it is saved, so the stored data is unreadable
+                                    without the key.
+                                </p>
+                            </div>
+                            <i class="bi bi-safe step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Fill in and protect</h3>
+                                <p class="step-text">
+                                    The manager fills the correct password into the right website and helps you
+                                    replace weak or reused ones.
+                                </p>
+                            </div>
+                            <i class="bi bi-input-cursor-text step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA CUỐI TRANG ================= -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="cta-panel">
+                <div>
+                    <p class="section-kicker">// KEEP EXPLORING</p>
+                    <h2 class="section-title mb-2">Ready to test your knowledge?</h2>
+                    <p class="section-subtitle mb-0">
+                        Create a demo account and keep the security basics close at hand.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="register.html" class="btn btn-accent btn-lg">Register</a>
+                    <a href="index.html#tools" class="btn btn-outline-accent btn-lg">Back to Tools</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ================= FOOTER DÙNG CHUNG ================= -->
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="row g-4 py-5">
+            <div class="col-lg-4">
+                <a class="footer-brand" href="index.html">CyberLens<span class="text-accent">_</span></a>
+                <p class="footer-tagline">See how security works.</p>
+                <p class="footer-text">
+                    A student project that turns cybersecurity concepts into simple, visual explanations.
+                </p>
+                <div class="social-links mt-3">
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#tools">Tools</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="#firewall">Firewall</a></li>
+                    <li><a href="#vpn">VPN</a></li>
+                    <li><a href="#antivirus">Antivirus</a></li>
+                    <li><a href="#wireshark">Wireshark</a></li>
+                    <li><a href="#nmap">Nmap</a></li>
+                    <li><a href="#password-manager">Password Manager</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4">
+                <h3 class="footer-title">Contact</h3>
+                <p class="footer-text mb-2">
+                    Lê Gia Thịnh<br>
+                    Class: JSB19
+                </p>
+                <a class="footer-email" href="mailto:legiathinh@example.com">legiathinh@example.com</a>
+                <p class="footer-note mt-3">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    Final course project
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 CyberLens. Educational website—for academic purposes only.</p>
+            <p class="mb-0">Built with HTML, CSS &amp; Bootstrap 5.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+</html>

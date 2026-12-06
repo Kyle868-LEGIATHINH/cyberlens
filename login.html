@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Login to CyberLens — a beginner-friendly cybersecurity learning project.">
+    <title>Login — CyberLens</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS riêng của dự án -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR DÙNG CHUNG ================= -->
+<nav class="navbar navbar-expand-lg cyber-navbar sticky-top" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="CyberLens home">
+            <span class="brand-mark"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i></span>
+            <span>CyberLens<span class="brand-cursor">_</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#tools">Tools</a></li>
+                <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex flex-column flex-lg-row gap-2 nav-actions">
+                <a href="login.html" class="btn btn-outline-accent" aria-current="page">Login</a>
+                <a href="register.html" class="btn btn-accent">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ================= FORM ĐĂNG NHẬP ================= -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-9">
+                    <div class="auth-card">
+                        <div class="row g-0">
+
+                            <!-- Cột minh họa: chỉ hiện trên màn hình lớn -->
+                            <div class="col-lg-5 d-none d-lg-block">
+                                <div class="auth-side h-100">
+                                    <div class="auth-side-content">
+                                        <span class="auth-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                                        <h2>Welcome back.</h2>
+                                        <p>
+                                            Log in to continue exploring how security tools work—one clear diagram
+                                            at a time.
+                                        </p>
+                                        <ul class="auth-points">
+                                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Learn at your own pace</li>
+                                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Save your favorite tools</li>
+                                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Track your progress</li>
+                                        </ul>
+                                        <p class="auth-side-note">
+                                            Demo account features are for the course project only.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cột form đăng nhập -->
+                            <div class="col-lg-7">
+                                <div class="auth-form-wrap">
+                                    <p class="section-kicker">// ACCOUNT ACCESS</p>
+                                    <h1 class="auth-title">Login to CyberLens</h1>
+                                    <p class="auth-subtitle">Enter your email and password to continue.</p>
+
+                                    <form action="#" method="post" class="auth-form">
+                                        <div class="mb-3">
+                                            <label for="loginEmail" class="form-label">Email address</label>
+                                            <input type="email" class="form-control" id="loginEmail" name="email"
+                                                   placeholder="you@example.com" autocomplete="email" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="loginPassword" class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="loginPassword"
+                                                   name="password" placeholder="Enter your password"
+                                                   autocomplete="current-password" minlength="8" required>
+                                        </div>
+
+                                        <div class="form-check mb-4">
+                                            <input class="form-check-input" type="checkbox" value="yes"
+                                                   id="rememberMe" name="remember">
+                                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-accent w-100 btn-lg">Login</button>
+                                    </form>
+
+                                    <p class="auth-switch">
+                                        New to CyberLens?
+                                        <a href="register.html">Create an account</a>
+                                    </p>
+
+                                    <p class="auth-demo-note">
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                                        This is a demo form. No data is sent or stored.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="auth-back text-center">
+                        <a href="index.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to home</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ================= FOOTER DÙNG CHUNG ================= -->
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="row g-4 py-5">
+            <div class="col-lg-4">
+                <a class="footer-brand" href="index.html">CyberLens<span class="text-accent">_</span></a>
+                <p class="footer-tagline">See how security works.</p>
+                <p class="footer-text">
+                    A student project that turns cybersecurity concepts into simple, visual explanations.
+                </p>
+                <div class="social-links mt-3">
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#tools">Tools</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="how-it-works.html#firewall">Firewall</a></li>
+                    <li><a href="how-it-works.html#vpn">VPN</a></li>
+                    <li><a href="how-it-works.html#antivirus">Antivirus</a></li>
+                    <li><a href="how-it-works.html#wireshark">Wireshark</a></li>
+                    <li><a href="how-it-works.html#nmap">Nmap</a></li>
+                    <li><a href="how-it-works.html#password-manager">Password Manager</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4">
+                <h3 class="footer-title">Contact</h3>
+                <p class="footer-text mb-2">
+                    Lê Gia Thịnh<br>
+                    Class: JSB19
+                </p>
+                <a class="footer-email" href="mailto:legiathinh@example.com">legiathinh@example.com</a>
+                <p class="footer-note mt-3">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    Final course project
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 CyberLens. Educational website—for academic purposes only.</p>
+            <p class="mb-0">Built with HTML, CSS &amp; Bootstrap 5.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+</html>

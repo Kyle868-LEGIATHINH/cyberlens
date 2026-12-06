@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CyberLens interactive cybersecurity simulator: practice firewall rules, VPN encryption, and port scanning safely in the browser.">
+    <title>Interactive Simulator — CyberLens</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR DÙNG CHUNG ================= -->
+<nav class="navbar navbar-expand-lg cyber-navbar sticky-top" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="CyberLens home">
+            <span class="brand-mark"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i></span>
+            <span>CyberLens<span class="brand-cursor">_</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#tools">Tools</a></li>
+                <li class="nav-item dropdown hub-menu">
+                    <button class="nav-link dropdown-toggle hub-toggle active" id="cyberHubDropdown" type="button"
+                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+                        Cybersecurity Hub
+                    </button>
+                    <ul class="dropdown-menu hub-dropdown" aria-labelledby="cyberHubDropdown">
+                        <li><a class="dropdown-item" data-hub-link href="threat-intelligence.html"><i class="bi bi-globe2" aria-hidden="true"></i><span>Threat Intelligence<small>Live NVD/KEV feed + educational threat views</small></span></a></li>
+                        <li><a class="dropdown-item active" data-hub-link aria-current="page" href="simulator.html"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Interactive Simulator<small>Firewall, VPN, and port scanning labs</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="ctf.html"><i class="bi bi-flag" aria-hidden="true"></i><span>CTF Challenges<small>Validate flags and track your score</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="learning.html"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Learning Paths<small>Courses, progress, bookmarks, certificates</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="quiz.html"><i class="bi bi-patch-question" aria-hidden="true"></i><span>Cybersecurity Quiz<small>Randomized questions and explanations</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="playground.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Command Playground<small>Safe Linux and Nmap simulation</small></span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex flex-column flex-lg-row gap-2 nav-actions">
+                <a href="login.html" class="btn btn-outline-accent">Login</a>
+                <a href="register.html" class="btn btn-accent">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ================= TIÊU ĐỀ ================= -->
+    <header class="page-hero hub-hero">
+        <div class="container">
+            <ol class="hub-breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Cybersecurity Hub</li>
+                <li>Interactive Simulator</li>
+            </ol>
+            <p class="section-kicker">// SAFE BROWSER LAB</p>
+            <h1 class="page-title">Learn by <span class="text-accent">testing</span>, not targeting</h1>
+            <p class="page-subtitle">
+                Create firewall rules, watch VPN encryption, and scan a virtual network. Every result is generated
+                locally inside this page—there are no external scans, real packets, or shell commands.
+            </p>
+            <div class="hub-actions">
+                <span class="hub-status-pill is-live">
+                    <span class="hub-status-dot" aria-hidden="true"></span>
+                    Local simulation active
+                </span>
+                <span class="hub-chip">No network requests to targets</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hub-section hub-section--last">
+        <div class="container">
+            <!-- Ba tab chọn mô-đun mô phỏng -->
+            <div class="sim-tablist" role="tablist" aria-label="Simulator modules">
+                <button class="sim-tab is-active" id="sim-tab-firewall" type="button" role="tab"
+                        aria-selected="true" aria-controls="sim-panel-firewall" data-sim-target="firewall">
+                    <i class="bi bi-bricks" aria-hidden="true"></i>
+                    <span>Firewall rules<br><small class="fw-normal text-body-tertiary">ALLOW / BLOCK decisions</small></span>
+                </button>
+                <button class="sim-tab" id="sim-tab-vpn" type="button" role="tab"
+                        aria-selected="false" aria-controls="sim-panel-vpn" data-sim-target="vpn" tabindex="-1">
+                    <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                    <span>VPN tunnel<br><small class="fw-normal text-body-tertiary">Encrypt / decrypt a payload</small></span>
+                </button>
+                <button class="sim-tab" id="sim-tab-scanner" type="button" role="tab"
+                        aria-selected="false" aria-controls="sim-panel-scanner" data-sim-target="scanner" tabindex="-1">
+                    <i class="bi bi-radar" aria-hidden="true"></i>
+                    <span>Port scanner<br><small class="fw-normal text-body-tertiary">Virtual hosts only</small></span>
+                </button>
+            </div>
+
+            <!-- ================= FIREWALL ================= -->
+            <section class="sim-panel" id="sim-panel-firewall" role="tabpanel" aria-labelledby="sim-tab-firewall">
+                <div class="hub-notice hub-notice--warning mb-3">
+                    <i class="bi bi-info-circle" aria-hidden="true"></i>
+                    <span>
+                        Rules are checked in priority order. The first matching rule decides whether the simulated
+                        packet is allowed or blocked. If nothing matches, <strong>default deny</strong> applies.
+                        Saved rules stay in this browser only.
+                    </span>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="hub-panel">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="fw-rule-title">Rule builder</h2>
+                                <p>Create or edit a rule, then test a packet.</p>
+                            </div>
+                            <span class="hub-chip" id="fw-rule-count">4 rules</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <form id="fw-rule-form" novalidate>
+                                <input type="hidden" id="fw-rule-id">
+                                <div class="sim-form-grid">
+                                    <div class="sim-form-span">
+                                        <label class="hub-form-label" for="fw-rule-name">Rule name</label>
+                                        <input class="form-control hub-form-control" id="fw-rule-name" maxlength="60"
+                                               placeholder="Block SSH from the internet" required>
+                                        <div class="invalid-feedback">Enter a short rule name.</div>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="fw-direction">Direction</label>
+                                        <select class="form-select hub-form-select" id="fw-direction">
+                                            <option value="inbound">Inbound</option>
+                                            <option value="outbound">Outbound</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="fw-action">Action</label>
+                                        <select class="form-select hub-form-select" id="fw-action">
+                                            <option value="allow">ALLOW</option>
+                                            <option value="block">BLOCK</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="fw-protocol">Protocol</label>
+                                        <select class="form-select hub-form-select" id="fw-protocol">
+                                            <option value="TCP">TCP</option>
+                                            <option value="UDP">UDP</option>
+                                            <option value="ICMP">ICMP</option>
+                                            <option value="any">Any</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="fw-priority">Priority</label>
+                                        <input class="form-control hub-form-control" id="fw-priority" type="number"
+                                               min="1" max="99" value="1" required>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="fw-source">Source IP / CIDR</label>
+                                        <input class="form-control hub-form-control" id="fw-source" value="any"
+                                               placeholder="any or 203.0.113.0/24" required>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="fw-destination">Destination IP / CIDR</label>
+                                        <input class="form-control hub-form-control" id="fw-destination" value="any"
+                                               placeholder="any or 192.168.1.10" required>
+                                    </div>
+                                    <div class="sim-form-span">
+                                        <label class="hub-form-label" for="fw-port">Destination port</label>
+                                        <input class="form-control hub-form-control" id="fw-port" value="any"
+                                               placeholder="any or 443" required>
+                                        <div class="form-text hub-small hub-muted">Use a port from 1–65535, or “any”.</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <button class="btn btn-accent" type="submit" id="fw-save-rule">
+                                        <i class="bi bi-plus-lg" aria-hidden="true"></i> Add rule
+                                    </button>
+                                    <button class="btn btn-hub-ghost is-hidden" type="button" id="fw-cancel-edit">Cancel edit</button>
+                                </div>
+                            </form>
+
+                            <hr class="hub-divider">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <h3 class="h6 mb-0">Ordered rules</h3>
+                                <button class="btn btn-hub-ghost btn-sm" type="button" id="fw-reset-rules">
+                                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset defaults
+                                </button>
+                            </div>
+                            <div class="rule-list" id="fw-rule-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="hub-panel">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2>Packet inspector</h2>
+                                <p>Send a simulated packet through the ordered rules.</p>
+                            </div>
+                            <span class="hub-chip hub-chip--cyan">Synthetic packet</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <form id="fw-packet-form" novalidate>
+                                <div class="sim-form-grid">
+                                    <div>
+                                        <label class="hub-form-label" for="packet-direction">Direction</label>
+                                        <select class="form-select hub-form-select" id="packet-direction">
+                                            <option value="inbound">Inbound</option>
+                                            <option value="outbound">Outbound</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="packet-protocol">Protocol</label>
+                                        <select class="form-select hub-form-select" id="packet-protocol">
+                                            <option value="TCP">TCP</option>
+                                            <option value="UDP">UDP</option>
+                                            <option value="ICMP">ICMP</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="packet-source">Source IP</label>
+                                        <input class="form-control hub-form-control" id="packet-source" value="203.0.113.24" required>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="packet-source-port">Source port</label>
+                                        <input class="form-control hub-form-control" id="packet-source-port" type="number"
+                                               min="1" max="65535" value="51544" required>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="packet-destination">Destination IP</label>
+                                        <input class="form-control hub-form-control" id="packet-destination" value="192.168.1.10" required>
+                                    </div>
+                                    <div>
+                                        <label class="hub-form-label" for="packet-destination-port">Destination port</label>
+                                        <input class="form-control hub-form-control" id="packet-destination-port" type="number"
+                                               min="1" max="65535" value="443" required>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <button class="btn btn-accent" type="submit" id="fw-send-packet">
+                                        <i class="bi bi-send" aria-hidden="true"></i> Send packet
+                                    </button>
+                                    <button class="btn btn-hub-ghost" type="button" id="fw-random-packet">
+                                        <i class="bi bi-shuffle" aria-hidden="true"></i> Random packet
+                                    </button>
+                                </div>
+                            </form>
+
+                            <hr class="hub-divider">
+                            <div id="fw-packet-detail" class="packet-summary mb-3">
+                                <div class="packet-detail"><span>Status</span><strong>Waiting for packet</strong></div>
+                                <div class="packet-detail"><span>Direction</span><strong>—</strong></div>
+                                <div class="packet-detail"><span>Route</span><strong>—</strong></div>
+                                <div class="packet-detail"><span>Service</span><strong>—</strong></div>
+                            </div>
+                            <div id="fw-verdict" class="packet-verdict packet-verdict--pending">
+                                <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                                <span>No packet processed yet.</span>
+                            </div>
+                            <ol class="trace-list mt-3" id="fw-trace" aria-live="polite"></ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VPN ================= -->
+            <section class="sim-panel" id="sim-panel-vpn" role="tabpanel" aria-labelledby="sim-tab-vpn" hidden>
+                <div class="hub-notice mb-3">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    <span>
+                        The VPN demonstration uses the browser's Web Crypto API with a non-secret teaching key.
+                        It illustrates encryption and decryption; it is not a real VPN client or a secure key
+                        management system.
+                    </span>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="hub-panel">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2>Payload and mode</h2>
+                                <p>Compare a normal route with an encrypted tunnel.</p>
+                            </div>
+                            <span class="hub-status-pill" id="vpn-mode-pill">
+                                <span class="hub-status-dot" aria-hidden="true"></span>
+                                <span id="vpn-mode-label">VPN mode</span>
+                            </span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <label class="hub-form-label" for="vpn-payload">Message to transmit</label>
+                            <textarea class="form-control hub-form-control" id="vpn-payload" rows="3"
+                                      maxlength="140">Student note: the lab password is not included in this message.</textarea>
+                            <p class="form-text hub-small hub-muted">Do not paste real passwords, tokens, or private data.</p>
+
+                            <div class="d-flex flex-wrap gap-2 mt-3" role="group" aria-label="VPN mode">
+                                <button class="btn btn-hub-ghost" type="button" data-vpn-mode="normal">
+                                    <i class="bi bi-broadcast" aria-hidden="true"></i> Normal traffic
+                                </button>
+                                <button class="btn btn-accent" type="button" data-vpn-mode="vpn">
+                                    <i class="bi bi-lock" aria-hidden="true"></i> VPN protected
+                                </button>
+                            </div>
+                            <button class="btn btn-accent w-100 mt-3" type="button" id="vpn-run">
+                                <i class="bi bi-play-fill" aria-hidden="true"></i> Run transmission
+                            </button>
+
+                            <hr class="hub-divider">
+                            <div class="vpn-legend">
+                                <div class="vpn-legend-row">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                    <span><strong>Normal traffic:</strong> intermediary network points could see the message content.</span>
+                                </div>
+                                <div class="vpn-legend-row">
+                                    <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                                    <span><strong>VPN mode:</strong> the payload becomes ciphertext before it enters the tunnel.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hub-panel">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2>Transmission path</h2>
+                                <p id="vpn-stage-label">Ready to transmit.</p>
+                            </div>
+                            <span class="hub-chip hub-chip--cyan">Browser only</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="vpn-route" aria-label="Simulated VPN transmission path">
+                                <div class="vpn-node" id="vpn-node-client">
+                                    <i class="bi bi-laptop" aria-hidden="true"></i>
+                                    <span>Your device</span>
+                                </div>
+                                <div class="vpn-link" aria-hidden="true"></div>
+                                <div class="vpn-node" id="vpn-node-router">
+                                    <i class="bi bi-router" aria-hidden="true"></i>
+                                    <span>Local network</span>
+                                </div>
+                                <div class="vpn-link" aria-hidden="true"></div>
+                                <div class="vpn-node" id="vpn-node-gateway">
+                                    <i class="bi bi-globe2" aria-hidden="true"></i>
+                                    <span>Internet route</span>
+                                </div>
+                                <div class="vpn-link" aria-hidden="true"></div>
+                                <div class="vpn-node" id="vpn-node-server">
+                                    <i class="bi bi-server" aria-hidden="true"></i>
+                                    <span>Destination</span>
+                                </div>
+                            </div>
+
+                            <p class="hub-form-label mb-1">Visible payload</p>
+                            <div class="vpn-payload" id="vpn-payload-view">Waiting for transmission.</div>
+                            <p class="hub-form-label mt-3 mb-1">Encrypted representation</p>
+                            <div class="vpn-payload"><code id="vpn-cipher-view">No ciphertext yet.</code></div>
+                            <p class="hub-form-label mt-3 mb-1">Decrypted at destination</p>
+                            <div class="vpn-payload" id="vpn-decrypted-view">No message delivered yet.</div>
+
+                            <div id="vpn-result" class="packet-verdict packet-verdict--pending mt-3">
+                                <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                                <span>Choose a mode and run the transmission.</span>
+                            </div>
+                            <ol class="trace-list mt-3" id="vpn-trace" aria-live="polite"></ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PORT SCANNER ================= -->
+            <section class="sim-panel" id="sim-panel-scanner" role="tabpanel" aria-labelledby="sim-tab-scanner" hidden>
+                <div class="hub-notice hub-notice--warning mb-3">
+                    <i class="bi bi-hdd-network" aria-hidden="true"></i>
+                    <span>
+                        This scanner only consults a hard-coded virtual network in your browser. It does not resolve
+                        hostnames, contact IP addresses, or send packets anywhere. Every result below is simulated.
+                    </span>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="hub-panel">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2>Virtual target</h2>
+                                <p>Choose a lab host and the ports to inspect.</p>
+                            </div>
+                            <span class="hub-chip hub-chip--accent">Local data</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="mb-3">
+                                <label class="hub-form-label" for="scan-target">Target</label>
+                                <select class="form-select hub-form-select" id="scan-target">
+                                    <option value="web">web-lab.cyberlens.local · 10.10.10.10</option>
+                                    <option value="database">db-lab.cyberlens.local · 10.10.10.20</option>
+                                    <option value="admin">admin-lab.cyberlens.local · 10.10.10.30</option>
+                                </select>
+                                <p class="form-text hub-small hub-muted mb-0" id="scan-target-description">
+                                    A practice web server with a small exposed service footprint.
+                                </p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="hub-form-label" for="scan-ports">Ports</label>
+                                <input class="form-control hub-form-control" id="scan-ports"
+                                       value="21,22,80,443,3306,8080" placeholder="22,80,443 or 8000-8010">
+                                <p class="form-text hub-small hub-muted mb-0">Comma-separated ports or ranges. Maximum 30 ports per scan.</p>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-accent" type="button" id="scan-start">
+                                    <i class="bi bi-play-fill" aria-hidden="true"></i> Scan virtual target
+                                </button>
+                                <button class="btn btn-hub-ghost" type="button" id="scan-stop" disabled>
+                                    <i class="bi bi-stop-fill" aria-hidden="true"></i> Stop
+                                </button>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="hub-progress-label">
+                                    <span id="scan-progress-label">Waiting to scan</span>
+                                    <span id="scan-progress-value">0%</span>
+                                </div>
+                                <div class="hub-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                     aria-valuenow="0" id="scan-progress">
+                                    <div class="hub-progress-bar" id="scan-progress-bar"></div>
+                                </div>
+                            </div>
+
+                            <hr class="hub-divider">
+                            <h3 class="h6">Common ports</h3>
+                            <div class="command-grid">
+                                <div class="command-chip"><span><code>22</code> SSH</span><span class="hub-muted">Remote shell</span></div>
+                                <div class="command-chip"><span><code>80</code> HTTP</span><span class="hub-muted">Web</span></div>
+                                <div class="command-chip"><span><code>443</code> HTTPS</span><span class="hub-muted">Encrypted web</span></div>
+                                <div class="command-chip"><span><code>3306</code> MySQL</span><span class="hub-muted">Database</span></div>
+                                <div class="command-chip"><span><code>3389</code> RDP</span><span class="hub-muted">Remote desktop</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hub-panel">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2>Scan results</h2>
+                                <p id="scan-result-summary">No scan has run yet.</p>
+                            </div>
+                            <span class="hub-chip">OPEN / CLOSED / FILTERED</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="table-responsive">
+                                <table class="table scan-table align-middle">
+                                    <caption class="visually-hidden">Simulated port scan results</caption>
+                                    <thead>
+                                        <tr><th>Port</th><th>Protocol</th><th>State</th><th>Service</th></tr>
+                                    </thead>
+                                    <tbody id="scan-results-body">
+                                        <tr><td colspan="4" class="text-center hub-muted py-4">Results will appear here.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h3 class="h6 mt-3">Step-by-step activity</h3>
+                            <div class="scan-log" id="scan-log" aria-live="polite">
+                                <p class="hub-muted">$ waiting for scan…</p>
+                            </div>
+                            <p class="hub-small hub-muted mt-3 mb-0">
+                                OPEN means the simulated service accepts connections. CLOSED rejects them. FILTERED
+                                means a simulated firewall gives no useful response.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<!-- ================= FOOTER DÙNG CHUNG ================= -->
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="row g-4 py-5">
+            <div class="col-lg-4">
+                <a class="footer-brand" href="index.html">CyberLens<span class="text-accent">_</span></a>
+                <p class="footer-tagline">See how security works.</p>
+                <p class="footer-text">
+                    A student project that turns cybersecurity concepts into simple, visual explanations.
+                </p>
+                <div class="social-links mt-3">
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#tools">Tools</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="threat-intelligence.html">Cybersecurity Hub</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="how-it-works.html#firewall">Firewall</a></li>
+                    <li><a href="how-it-works.html#vpn">VPN</a></li>
+                    <li><a href="how-it-works.html#nmap">Nmap</a></li>
+                    <li><a href="how-it-works.html#wireshark">Wireshark</a></li>
+                    <li><a href="index.html#advanced-tools">Advanced Tools</a></li>
+                    <li><a href="index.html#kali-linux">Kali Linux</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="footer-title">Contact</h3>
+                <p class="footer-text mb-2">
+                    Lê Gia Thịnh<br>
+                    Class: JSB19
+                </p>
+                <a class="footer-email" href="mailto:legiathinh@example.com">legiathinh@example.com</a>
+                <p class="footer-note mt-3">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    Final course project
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 CyberLens. Educational website—for academic purposes only.</p>
+            <p class="mb-0">Built with HTML, CSS &amp; Bootstrap 5.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="js/hub-common.js" defer></script>
+<script src="js/simulator.js" defer></script>
+</body>
+</html>

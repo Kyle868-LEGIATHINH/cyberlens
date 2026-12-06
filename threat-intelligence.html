@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CyberLens Threat Intelligence dashboard: live CISA KEV-tagged CVE records from the official NVD API alongside clearly labelled educational threat data and filters.">
+    <title>Threat Intelligence — CyberLens</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR DÙNG CHUNG ================= -->
+<nav class="navbar navbar-expand-lg cyber-navbar sticky-top" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="CyberLens home">
+            <span class="brand-mark"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i></span>
+            <span>CyberLens<span class="brand-cursor">_</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#tools">Tools</a></li>
+                <li class="nav-item dropdown hub-menu">
+                    <button class="nav-link dropdown-toggle hub-toggle active" id="cyberHubDropdown" type="button"
+                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+                        Cybersecurity Hub
+                    </button>
+                    <ul class="dropdown-menu hub-dropdown" aria-labelledby="cyberHubDropdown">
+                        <li><a class="dropdown-item active" data-hub-link aria-current="page" href="threat-intelligence.html"><i class="bi bi-globe2" aria-hidden="true"></i><span>Threat Intelligence<small>Live NVD/KEV feed + educational threat views</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="simulator.html"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Interactive Simulator<small>Firewall, VPN, and port scanning labs</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="ctf.html"><i class="bi bi-flag" aria-hidden="true"></i><span>CTF Challenges<small>Validate flags and track your score</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="learning.html"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Learning Paths<small>Courses, progress, bookmarks, certificates</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="quiz.html"><i class="bi bi-patch-question" aria-hidden="true"></i><span>Cybersecurity Quiz<small>Randomized questions and explanations</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="playground.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Command Playground<small>Safe Linux and Nmap simulation</small></span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex flex-column flex-lg-row gap-2 nav-actions">
+                <a href="login.html" class="btn btn-outline-accent">Login</a>
+                <a href="register.html" class="btn btn-accent">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ================= TIÊU ĐỀ VÀ NGUỒN DỮ LIỆU ================= -->
+    <header class="page-hero hub-hero">
+        <div class="container">
+            <ol class="hub-breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Cybersecurity Hub</li>
+                <li>Threat Intelligence</li>
+            </ol>
+            <p class="section-kicker">// THREAT INTELLIGENCE</p>
+            <h1 class="page-title">See the threat <span class="text-accent">landscape</span></h1>
+            <p class="page-subtitle">
+                Explore live CISA KEV-tagged records from the official NVD API and clearly labelled educational threat data.
+                The dashboard separates verified API records from sample figures so nothing is presented as
+                live when it is not.
+            </p>
+            <div class="hub-actions">
+                <button class="btn btn-accent" type="button" data-ti-refresh>
+                    <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Refresh live feed
+                </button>
+                <a class="btn btn-outline-accent" href="#live-vulnerabilities">
+                    View live KEV-tagged records <i class="bi bi-arrow-down" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                <span class="hub-status-pill is-loading" id="ti-source-pill">
+                    <span class="hub-status-dot" aria-hidden="true"></span>
+                    <span id="ti-source-text">Connecting to NVD…</span>
+                </span>
+                <span class="hub-chip">Sample charts are illustrative</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= BỘ LỌC, SỐ LIỆU VÀ BIỂU ĐỒ ================= -->
+    <section class="hub-section hub-section--tight" aria-labelledby="overview-title">
+        <div class="container">
+            <div class="hub-notice mb-3" role="note">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>
+                    <strong>Data transparency:</strong> only CISA KEV-tagged CVE records are loaded from the
+                    official NVD API. Malware, phishing, ransomware figures, trend lines, and map markers are a
+                    fixed teaching snapshot generated for this project—not live telemetry.
+                </span>
+            </div>
+
+            <div class="hub-toolbar mb-3">
+                <div class="hub-field">
+                    <label class="hub-form-label" for="ti-date-filter">Date range</label>
+                    <select class="form-select hub-form-select" id="ti-date-filter">
+                        <option value="all" selected>All available dates</option>
+                        <option value="7">Last 7 days</option>
+                        <option value="30">Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                    </select>
+                </div>
+                <div class="hub-field">
+                    <label class="hub-form-label" for="ti-category-filter">Category</label>
+                    <select class="form-select hub-form-select" id="ti-category-filter">
+                        <option value="all" selected>All categories</option>
+                        <option value="malware">Malware</option>
+                        <option value="phishing">Phishing</option>
+                        <option value="ransomware">Ransomware</option>
+                        <option value="vulnerability">Vulnerabilities (live NVD/KEV)</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button class="btn btn-hub-ghost" type="button" id="ti-reset-filters">
+                    <i class="bi bi-funnel" aria-hidden="true"></i> Reset filters
+                </button>
+                <span class="hub-chip ms-lg-auto" id="ti-filter-summary">Showing all dates</span>
+            </div>
+
+            <div class="hub-section-head">
+                <div>
+                    <p class="hub-kicker">// SAMPLE SNAPSHOT</p>
+                    <h2 id="overview-title">Threat categories in the current filter</h2>
+                    <p>These counts come from the labelled educational dataset, not a live malware sensor network.</p>
+                </div>
+            </div>
+
+            <div class="hub-stats mb-3">
+                <article class="hub-stat">
+                    <div class="hub-stat-head"><span>Malware</span><i class="bi bi-bug" aria-hidden="true"></i></div>
+                    <strong class="hub-stat-value" id="ti-stat-malware">0</strong>
+                    <span class="hub-stat-label">Sample records</span>
+                </article>
+                <article class="hub-stat hub-stat--cyan">
+                    <div class="hub-stat-head"><span>Phishing</span><i class="bi bi-envelope-exclamation" aria-hidden="true"></i></div>
+                    <strong class="hub-stat-value" id="ti-stat-phishing">0</strong>
+                    <span class="hub-stat-label">Sample records</span>
+                </article>
+                <article class="hub-stat hub-stat--danger">
+                    <div class="hub-stat-head"><span>Ransomware</span><i class="bi bi-lock" aria-hidden="true"></i></div>
+                    <strong class="hub-stat-value" id="ti-stat-ransomware">0</strong>
+                    <span class="hub-stat-label">Sample records</span>
+                </article>
+                <article class="hub-stat hub-stat--warning">
+                    <div class="hub-stat-head"><span>Other</span><i class="bi bi-shield-exclamation" aria-hidden="true"></i></div>
+                    <strong class="hub-stat-value" id="ti-stat-other">0</strong>
+                    <span class="hub-stat-label">Sample records</span>
+                </article>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <section class="hub-panel h-100" aria-labelledby="category-chart-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="category-chart-title">Attack categories</h2>
+                                <p>Educational snapshot</p>
+                            </div>
+                            <span class="hub-chip hub-chip--accent">Relative counts</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="hub-chart-bars" id="ti-category-chart" aria-live="polite"></div>
+                            <hr class="hub-divider">
+                            <div class="hub-legend">
+                                <span><span class="hub-legend-dot" aria-hidden="true"></span> Sample incidents</span>
+                                <span><span class="hub-legend-dot hub-legend-dot--cyan" aria-hidden="true"></span> Illustrative only</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="col-lg-7">
+                    <section class="hub-panel h-100" aria-labelledby="trend-chart-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="trend-chart-title">Threat trend</h2>
+                                <p>Last 14 days of the educational snapshot</p>
+                            </div>
+                            <span class="hub-chip">Not live telemetry</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div id="ti-trend-chart" aria-live="polite"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BẢN ĐỒ VÀ SỰ KIỆN GẦN ĐÂY ================= -->
+    <section class="hub-section" aria-labelledby="map-title">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <section class="hub-panel h-100" aria-labelledby="map-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="map-title">Illustrative global activity map</h2>
+                                <p>Marker positions do not represent geolocated attribution.</p>
+                            </div>
+                            <span class="hub-chip hub-chip--cyan">Teaching visual</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="hub-map-frame">
+                                <svg class="hub-map-svg" viewBox="0 0 800 390" role="img"
+                                     aria-label="Illustrative world map with pulsing markers representing sample cyber threat activity. The markers are not real geolocated incidents.">
+                                    <title>Illustrative global threat activity map</title>
+                                    <desc>Simplified map with sample activity markers in North America, South America, Europe, Africa, Asia, and Australia.</desc>
+                                    <g aria-hidden="true">
+                                        <path class="hub-map-land" d="M78 95l38-26 55-12 45 16 31 34-6 28-26 13-8 35-18 22-14 48-27 14-22-30-17-48-25-24-12-35z"/>
+                                        <path class="hub-map-land" d="M219 241l28 10 17 25-4 47-18 42-18-5-8-39-21-28 5-29z"/>
+                                        <path class="hub-map-land" d="M347 87l28-15 36 12 18 25-13 17-29-3-18 11-24-17z"/>
+                                        <path class="hub-map-land" d="M373 135l27 1 25 30-8 38-20 32-26 19-23-22 12-35-9-28z"/>
+                                        <path class="hub-map-land" d="M436 103l62-22 52 9 42 24 35 45-17 26-36 9-23 23-37-7-25 15-32-24-28-48z"/>
+                                        <path class="hub-map-land" d="M538 213l35 10 24 26-9 30-31 18-26-20-2-35z"/>
+                                        <path class="hub-map-land" d="M673 271l34-8 32 16 7 32-25 23-39-11-18-28z"/>
+                                        <path class="hub-map-land" d="M300 55l22-9 24 8 6 19-20 10-25-9z"/>
+                                    </g>
+                                    <text class="hub-map-label" x="112" y="66">NORTH AMERICA</text>
+                                    <text class="hub-map-label" x="218" y="326">SOUTH AMERICA</text>
+                                    <text class="hub-map-label" x="382" y="72">EUROPE</text>
+                                    <text class="hub-map-label" x="392" y="252">AFRICA</text>
+                                    <text class="hub-map-label" x="538" y="82">ASIA</text>
+                                    <text class="hub-map-label" x="672" y="318">AUSTRALIA</text>
+
+                                    <g class="map-pulse delay-1">
+                                        <circle class="hub-map-ring" cx="189" cy="122" r="8"/>
+                                        <circle class="hub-map-marker" cx="189" cy="122" r="3.2"/>
+                                    </g>
+                                    <g class="map-pulse delay-2">
+                                        <circle class="hub-map-ring" cx="178" cy="136" r="8"/>
+                                        <circle class="hub-map-marker" cx="178" cy="136" r="2.6"/>
+                                    </g>
+                                    <g class="map-pulse delay-3">
+                                        <circle class="hub-map-ring hub-map-ring--cyan" cx="403" cy="123" r="8"/>
+                                        <circle class="hub-map-marker hub-map-marker--cyan" cx="403" cy="123" r="3.2"/>
+                                    </g>
+                                    <g class="map-pulse delay-1">
+                                        <circle class="hub-map-ring" cx="444" cy="173" r="8"/>
+                                        <circle class="hub-map-marker" cx="444" cy="173" r="2.6"/>
+                                    </g>
+                                    <g class="map-pulse delay-2">
+                                        <circle class="hub-map-ring hub-map-ring--cyan" cx="512" cy="118" r="8"/>
+                                        <circle class="hub-map-marker hub-map-marker--cyan" cx="512" cy="118" r="3.2"/>
+                                    </g>
+                                    <g class="map-pulse delay-3">
+                                        <circle class="hub-map-ring" cx="614" cy="134" r="8"/>
+                                        <circle class="hub-map-marker" cx="614" cy="134" r="3.2"/>
+                                    </g>
+                                    <g class="map-pulse delay-1">
+                                        <circle class="hub-map-ring hub-map-ring--cyan" cx="687" cy="286" r="8"/>
+                                        <circle class="hub-map-marker hub-map-marker--cyan" cx="687" cy="286" r="2.8"/>
+                                    </g>
+                                    <g class="map-pulse delay-2">
+                                        <circle class="hub-map-ring" cx="249" cy="273" r="8"/>
+                                        <circle class="hub-map-marker" cx="249" cy="273" r="2.6"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="hub-legend mt-3">
+                                <span><span class="hub-legend-dot" aria-hidden="true"></span> High sample activity</span>
+                                <span><span class="hub-legend-dot hub-legend-dot--cyan" aria-hidden="true"></span> Medium sample activity</span>
+                            </div>
+                            <p class="hub-small hub-muted mt-3 mb-0">
+                                This simplified map exists only to teach how geographic dashboards are organized.
+                                It does not identify real victims, attackers, or countries.
+                            </p>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-5">
+                    <section class="hub-panel h-100" aria-labelledby="incidents-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="incidents-title">Recent sample incidents</h2>
+                                <p id="ti-incident-count">0 records</p>
+                            </div>
+                            <span class="hub-chip hub-chip--accent">Educational</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="hub-incident-list hub-scroll" id="ti-incident-list"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NVD/KEV LIVE FEED ================= -->
+    <section class="hub-section hub-section--last" id="live-vulnerabilities" aria-labelledby="live-title">
+        <div class="container">
+            <section class="hub-panel">
+                <div class="hub-panel-head">
+                    <div>
+                        <h2 id="live-title">Recent CISA KEV-tagged vulnerabilities</h2>
+                        <p id="ti-kev-summary">Loading the public feed…</p>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a class="hub-link hub-small" href="https://nvd.nist.gov/developers/vulnerabilities"
+                           target="_blank" rel="noopener">
+                            Official NVD API <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                        <button class="btn btn-outline-accent btn-sm" type="button" data-ti-refresh>
+                            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="hub-panel-body">
+                    <div id="ti-kev-message" class="mb-3"></div>
+                    <div class="hub-incident-list" id="ti-kev-list" aria-live="polite"></div>
+                </div>
+            </section>
+            <p class="hub-small hub-muted mt-3 mb-0">
+                Source: National Vulnerability Database (NVD), filtered with the CISA KEV flag. KEV records describe
+                vulnerabilities known to be exploited in the wild. They are not a complete count of malware,
+                phishing, or ransomware activity.
+            </p>
+        </div>
+    </section>
+</main>
+
+<!-- ================= FOOTER DÙNG CHUNG ================= -->
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="row g-4 py-5">
+            <div class="col-lg-4">
+                <a class="footer-brand" href="index.html">CyberLens<span class="text-accent">_</span></a>
+                <p class="footer-tagline">See how security works.</p>
+                <p class="footer-text">
+                    A student project that turns cybersecurity concepts into simple, visual explanations.
+                </p>
+                <div class="social-links mt-3">
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#tools">Tools</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="threat-intelligence.html">Cybersecurity Hub</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="how-it-works.html#firewall">Firewall</a></li>
+                    <li><a href="how-it-works.html#vpn">VPN</a></li>
+                    <li><a href="how-it-works.html#nmap">Nmap</a></li>
+                    <li><a href="how-it-works.html#wireshark">Wireshark</a></li>
+                    <li><a href="index.html#advanced-tools">Advanced Tools</a></li>
+                    <li><a href="index.html#kali-linux">Kali Linux</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="footer-title">Contact</h3>
+                <p class="footer-text mb-2">
+                    Lê Gia Thịnh<br>
+                    Class: JSB19
+                </p>
+                <a class="footer-email" href="mailto:legiathinh@example.com">legiathinh@example.com</a>
+                <p class="footer-note mt-3">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    Final course project
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 CyberLens. Educational website—for academic purposes only.</p>
+            <p class="mb-0">Built with HTML, CSS &amp; Bootstrap 5.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="js/hub-common.js" defer></script>
+<script src="js/threat-intelligence.js" defer></script>
+</body>
+</html>

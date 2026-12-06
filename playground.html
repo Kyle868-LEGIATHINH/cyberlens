@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CyberLens Command Playground: a safe browser-based Linux terminal and Nmap simulator with guided exercises, command history, and educational explanations.">
+    <title>Command Playground — CyberLens</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR DÙNG CHUNG ================= -->
+<nav class="navbar navbar-expand-lg cyber-navbar sticky-top" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="CyberLens home">
+            <span class="brand-mark"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i></span>
+            <span>CyberLens<span class="brand-cursor">_</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#tools">Tools</a></li>
+                <li class="nav-item dropdown hub-menu">
+                    <button class="nav-link dropdown-toggle hub-toggle active" id="cyberHubDropdown" type="button"
+                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+                        Cybersecurity Hub
+                    </button>
+                    <ul class="dropdown-menu hub-dropdown" aria-labelledby="cyberHubDropdown">
+                        <li><a class="dropdown-item" data-hub-link href="threat-intelligence.html"><i class="bi bi-globe2" aria-hidden="true"></i><span>Threat Intelligence<small>Live NVD/KEV feed + educational threat views</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="simulator.html"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Interactive Simulator<small>Firewall, VPN, and port scanning labs</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="ctf.html"><i class="bi bi-flag" aria-hidden="true"></i><span>CTF Challenges<small>Validate flags and track your score</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="learning.html"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Learning Paths<small>Courses, progress, bookmarks, certificates</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="quiz.html"><i class="bi bi-patch-question" aria-hidden="true"></i><span>Cybersecurity Quiz<small>Randomized questions and explanations</small></span></a></li>
+                        <li><a class="dropdown-item active" data-hub-link aria-current="page" href="playground.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Command Playground<small>Safe Linux and Nmap simulation</small></span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex flex-column flex-lg-row gap-2 nav-actions">
+                <a href="login.html" class="btn btn-outline-accent">Login</a>
+                <a href="register.html" class="btn btn-accent">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ================= TIÊU ĐỀ ================= -->
+    <header class="page-hero hub-hero">
+        <div class="container">
+            <ol class="hub-breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Cybersecurity Hub</li>
+                <li>Command Playground</li>
+            </ol>
+            <p class="section-kicker">// SAFE TERMINAL LAB</p>
+            <h1 class="page-title">Practice commands without <span class="text-accent">risk</span></h1>
+            <p class="page-subtitle">
+                Explore a simulated Linux filesystem and a predefined Nmap network. Commands are parsed by a
+                small browser-only interpreter—they never reach your real shell or an external host.
+            </p>
+            <div class="hub-actions">
+                <span class="hub-status-pill is-live">
+                    <span class="hub-status-dot" aria-hidden="true"></span>
+                    Sandboxed interpreter
+                </span>
+                <span class="hub-chip">12 commands + simulated Nmap</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hub-section hub-section--last">
+        <div class="container">
+            <div class="row g-3">
+                <!-- Terminal -->
+                <div class="col-xl-8">
+                    <section class="terminal-shell" aria-labelledby="terminal-title">
+                        <div class="terminal-bar">
+                            <span class="terminal-dot" aria-hidden="true"></span>
+                            <span class="terminal-dot" aria-hidden="true"></span>
+                            <span class="terminal-dot" aria-hidden="true"></span>
+                            <span class="terminal-bar-title" id="terminal-title">student@cyberlens: ~</span>
+                            <button class="btn btn-hub-ghost btn-sm ms-2" type="button" id="open-history">
+                                <i class="bi bi-clock-history" aria-hidden="true"></i> History
+                            </button>
+                            <button class="btn btn-hub-ghost btn-sm" type="button" id="clear-terminal">
+                                Clear
+                            </button>
+                        </div>
+                        <div class="terminal-body" id="terminal-body">
+                            <div id="terminal-output" role="log" aria-label="Terminal output"></div>
+                            <form class="terminal-prompt-line" id="terminal-form" autocomplete="off">
+                                <label class="visually-hidden" for="terminal-input">Enter a simulated Linux command</label>
+                                <span class="terminal-prompt" id="terminal-prompt">student@cyberlens:~$</span>
+                                <input class="terminal-input" id="terminal-input" type="text"
+                                       spellcheck="false" autocapitalize="off" autocomplete="off"
+                                       placeholder="Type help and press Enter">
+                            </form>
+                        </div>
+                    </section>
+
+                    <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+                        <button class="btn btn-hub-ghost" type="button" id="focus-terminal">
+                            <i class="bi bi-terminal" aria-hidden="true"></i> Focus terminal
+                        </button>
+                        <button class="btn btn-hub-danger ms-sm-auto" type="button" id="reset-lab">
+                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset lab
+                        </button>
+                    </div>
+
+                    <div class="hub-notice hub-notice--warning mt-3" role="note">
+                        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                        <span>
+                            This is a teaching toy, not a Linux shell. It cannot access real files, run programs,
+                            install packages, contact a network, or execute arbitrary JavaScript. The terminal
+                            filename and network addresses are fictional.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hướng dẫn -->
+                <div class="col-xl-4">
+                    <section class="hub-panel mb-3" aria-labelledby="exercises-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="exercises-title">Guided exercises</h2>
+                                <p>Complete each small task.</p>
+                            </div>
+                            <span class="hub-chip hub-chip--accent" id="exercise-count">0 / 6</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="hub-progress-label">
+                                <span>Lab mission progress</span>
+                                <span id="exercise-percent">0%</span>
+                            </div>
+                            <div class="hub-progress mb-3" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                 aria-valuenow="0" id="exercise-progress">
+                                <div class="hub-progress-bar" id="exercise-progress-bar"></div>
+                            </div>
+                            <ul class="exercise-list" id="exercise-list"></ul>
+                        </div>
+                    </section>
+
+                    <section class="hub-panel" aria-labelledby="reference-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="reference-title">Command reference</h2>
+                                <p>Click “Try” to place a command in the terminal.</p>
+                            </div>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="command-grid">
+                                <div class="command-chip"><span><code>ls</code> list files</span><button type="button" data-command="ls">Try</button></div>
+                                <div class="command-chip"><span><code>pwd</code> current path</span><button type="button" data-command="pwd">Try</button></div>
+                                <div class="command-chip"><span><code>cd</code> change folder</span><button type="button" data-command="cd /var/log">Try</button></div>
+                                <div class="command-chip"><span><code>mkdir</code> new folder</span><button type="button" data-command="mkdir notes">Try</button></div>
+                                <div class="command-chip"><span><code>touch</code> new file</span><button type="button" data-command="touch notes/lab.txt">Try</button></div>
+                                <div class="command-chip"><span><code>cat</code> read file</span><button type="button" data-command="cat readme.txt">Try</button></div>
+                                <div class="command-chip"><span><code>echo</code> print text</span><button type="button" data-command="echo hello">Try</button></div>
+                                <div class="command-chip"><span><code>whoami</code> current user</span><button type="button" data-command="whoami">Try</button></div>
+                                <div class="command-chip"><span><code>man</code> command guide</span><button type="button" data-command="man nmap">Try</button></div>
+                                <div class="command-chip"><span><code>history</code> recent commands</span><button type="button" data-command="history">Try</button></div>
+                            </div>
+                            <hr class="hub-divider">
+                            <details class="lms-module">
+                                <summary><i class="bi bi-terminal" aria-hidden="true"></i> File and navigation commands</summary>
+                                <div class="px-3 pb-2">
+                                    <p class="hub-small hub-muted mb-1"><code>ls [path]</code> lists a directory.</p>
+                                    <p class="hub-small hub-muted mb-1"><code>pwd</code> prints the working directory.</p>
+                                    <p class="hub-small hub-muted mb-1"><code>cd [path]</code> changes directory; <code>cd</code> returns to the home folder.</p>
+                                    <p class="hub-small hub-muted mb-1"><code>mkdir [name]</code> creates one directory.</p>
+                                    <p class="hub-small hub-muted mb-0"><code>touch [file]</code> creates an empty file.</p>
+                                </div>
+                            </details>
+                            <details class="lms-module">
+                                <summary><i class="bi bi-file-text" aria-hidden="true"></i> Reading and writing</summary>
+                                <div class="px-3 pb-2">
+                                    <p class="hub-small hub-muted mb-1"><code>cat [file]</code> prints file contents.</p>
+                                    <p class="hub-small hub-muted mb-1"><code>echo text</code> prints text.</p>
+                                    <p class="hub-small hub-muted mb-0"><code>echo hello &gt; notes/hello.txt</code> writes to a file in this simulation.</p>
+                                </div>
+                            </details>
+                            <details class="lms-module">
+                                <summary><i class="bi bi-radar" aria-hidden="true"></i> Nmap simulator</summary>
+                                <div class="px-3 pb-2">
+                                    <p class="hub-small hub-muted mb-1"><code>nmap -sV -p 22,80,443 10.10.10.10</code> checks a virtual host.</p>
+                                    <p class="hub-small hub-muted mb-1"><code>nmap 10.10.10.0/24</code> scans the practice subnet.</p>
+                                    <p class="hub-small hub-muted mb-0"><code>-sT</code> selects a TCP connect scan, <code>-sV</code> adds simulated version detection, and <code>-p</code> chooses ports.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Bản đồ mạng ảo -->
+            <section class="hub-panel mt-3" aria-labelledby="virtual-network-title">
+                <div class="hub-panel-head">
+                    <div>
+                        <h2 id="virtual-network-title">Predefined virtual network</h2>
+                        <p>Only these fictional hosts can be inspected by the Nmap simulator.</p>
+                    </div>
+                    <span class="hub-chip hub-chip--cyan">10.10.10.0/24</span>
+                </div>
+                <div class="hub-panel-body">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-xl-3">
+                            <article class="nmap-host-card h-100">
+                                <h4>web-lab · 10.10.10.10</h4>
+                                <p class="mb-2">Practice web server</p>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="hub-chip">22 ssh open</span>
+                                    <span class="hub-chip">80 http open</span>
+                                    <span class="hub-chip">443 https open</span>
+                                    <span class="hub-chip">3306 filtered</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-6 col-xl-3">
+                            <article class="nmap-host-card h-100">
+                                <h4>db-lab · 10.10.10.20</h4>
+                                <p class="mb-2">Isolated database host</p>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="hub-chip">22 ssh open</span>
+                                    <span class="hub-chip">3306 mysql open</span>
+                                    <span class="hub-chip">5432 filtered</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-6 col-xl-3">
+                            <article class="nmap-host-card h-100">
+                                <h4>admin-lab · 10.10.10.30</h4>
+                                <p class="mb-2">Management review host</p>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="hub-chip">22 filtered</span>
+                                    <span class="hub-chip">80 http open</span>
+                                    <span class="hub-chip">443 https open</span>
+                                    <span class="hub-chip">3389 filtered</span>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-6 col-xl-3">
+                            <article class="nmap-host-card h-100">
+                                <h4>Lab gateway · 10.10.10.1</h4>
+                                <p class="mb-2">Virtual border device</p>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="hub-chip">22 closed</span>
+                                    <span class="hub-chip">443 https open</span>
+                                    <span class="hub-chip">8080 filtered</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<!-- ================= MODAL LỊCH SỬ LỆNH ================= -->
+<div class="modal fade" id="terminal-history-modal" tabindex="-1" aria-labelledby="terminal-history-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content bg-dark border-secondary">
+            <div class="modal-header border-secondary">
+                <h2 class="modal-title h5" id="terminal-history-title">Terminal history</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <p class="hub-small hub-muted mb-0">Commands are stored only in this browser.</p>
+                    <button class="btn btn-hub-danger btn-sm" type="button" id="clear-history">Clear history</button>
+                </div>
+                <div class="command-grid" id="terminal-history-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= FOOTER DÙNG CHUNG ================= -->
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="row g-4 py-5">
+            <div class="col-lg-4">
+                <a class="footer-brand" href="index.html">CyberLens<span class="text-accent">_</span></a>
+                <p class="footer-tagline">See how security works.</p>
+                <p class="footer-text">
+                    A student project that turns cybersecurity concepts into simple, visual explanations.
+                </p>
+                <div class="social-links mt-3">
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#tools">Tools</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="threat-intelligence.html">Cybersecurity Hub</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="how-it-works.html#firewall">Firewall</a></li>
+                    <li><a href="how-it-works.html#vpn">VPN</a></li>
+                    <li><a href="how-it-works.html#nmap">Nmap</a></li>
+                    <li><a href="how-it-works.html#wireshark">Wireshark</a></li>
+                    <li><a href="index.html#advanced-tools">Advanced Tools</a></li>
+                    <li><a href="index.html#kali-linux">Kali Linux</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="footer-title">Contact</h3>
+                <p class="footer-text mb-2">
+                    Lê Gia Thịnh<br>
+                    Class: JSB19
+                </p>
+                <a class="footer-email" href="mailto:legiathinh@example.com">legiathinh@example.com</a>
+                <p class="footer-note mt-3">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    Final course project
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 CyberLens. Educational website—for academic purposes only.</p>
+            <p class="mb-0">Built with HTML, CSS &amp; Bootstrap 5.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="js/hub-common.js" defer></script>
+<script src="js/playground.js" defer></script>
+</body>
+</html>

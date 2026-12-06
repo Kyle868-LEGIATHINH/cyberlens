@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CyberLens Capture The Flag challenges for network security, web security, Linux, and beginner cryptography, with local scoring and explanations.">
+    <title>CTF Challenges — CyberLens</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR DÙNG CHUNG ================= -->
+<nav class="navbar navbar-expand-lg cyber-navbar sticky-top" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="CyberLens home">
+            <span class="brand-mark"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i></span>
+            <span>CyberLens<span class="brand-cursor">_</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#tools">Tools</a></li>
+                <li class="nav-item dropdown hub-menu">
+                    <button class="nav-link dropdown-toggle hub-toggle active" id="cyberHubDropdown" type="button"
+                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+                        Cybersecurity Hub
+                    </button>
+                    <ul class="dropdown-menu hub-dropdown" aria-labelledby="cyberHubDropdown">
+                        <li><a class="dropdown-item" data-hub-link href="threat-intelligence.html"><i class="bi bi-globe2" aria-hidden="true"></i><span>Threat Intelligence<small>Live NVD/KEV feed + educational threat views</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="simulator.html"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Interactive Simulator<small>Firewall, VPN, and port scanning labs</small></span></a></li>
+                        <li><a class="dropdown-item active" data-hub-link aria-current="page" href="ctf.html"><i class="bi bi-flag" aria-hidden="true"></i><span>CTF Challenges<small>Validate flags and track your score</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="learning.html"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Learning Paths<small>Courses, progress, bookmarks, certificates</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="quiz.html"><i class="bi bi-patch-question" aria-hidden="true"></i><span>Cybersecurity Quiz<small>Randomized questions and explanations</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="playground.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Command Playground<small>Safe Linux and Nmap simulation</small></span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex flex-column flex-lg-row gap-2 nav-actions">
+                <a href="login.html" class="btn btn-outline-accent">Login</a>
+                <a href="register.html" class="btn btn-accent">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ================= TIÊU ĐỀ ================= -->
+    <header class="page-hero hub-hero">
+        <div class="container">
+            <ol class="hub-breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Cybersecurity Hub</li>
+                <li>CTF Challenges</li>
+            </ol>
+            <p class="section-kicker">// CAPTURE THE FLAG</p>
+            <h1 class="page-title">Find the flag. <span class="text-accent">Explain the lesson.</span></h1>
+            <p class="page-subtitle">
+                Solve local network, web, Linux, and cryptography puzzles. Every flag is validated in your browser,
+                with hints, explanations, points, and progress stored on this device.
+            </p>
+            <div class="hub-actions">
+                <span class="hub-status-pill is-live">
+                    <span class="hub-status-dot" aria-hidden="true"></span>
+                    Local challenge engine
+                </span>
+                <span class="hub-chip">12 challenges · 4 categories</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HỒ SƠ VÀ ĐIỂM SỐ ================= -->
+    <section class="hub-section hub-section--tight">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-lg-4">
+                    <section class="hub-panel h-100" aria-labelledby="ctf-profile-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="ctf-profile-title">Local player</h2>
+                                <p>Used for your browser-only leaderboard entry.</p>
+                            </div>
+                            <span class="hub-chip">No backend</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <label class="hub-form-label" for="ctf-player-name">Display name</label>
+                            <div class="ctf-flag-row">
+                                <input class="form-control hub-form-control" id="ctf-player-name"
+                                       maxlength="40" autocomplete="nickname" value="CyberLens Student">
+                                <button class="btn btn-outline-accent" type="button" id="ctf-save-name">
+                                    Save
+                                </button>
+                            </div>
+                            <p class="hub-small hub-muted mt-2">
+                                The same display name is shared with the Learning dashboard and Quiz.
+                            </p>
+                            <button class="btn btn-hub-danger w-100 mt-2" type="button" id="ctf-reset-progress">
+                                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                                Reset CTF progress
+                            </button>
+                        </div>
+                    </section>
+                </div>
+                <div class="col-lg-8">
+                    <section class="hub-panel h-100" aria-labelledby="ctf-score-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="ctf-score-title">Your score</h2>
+                                <p>Flags are normalized for case and extra whitespace.</p>
+                            </div>
+                            <span class="hub-chip hub-chip--accent" id="ctf-hint-count">0 hints used</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="hub-stats">
+                                <article class="hub-stat">
+                                    <div class="hub-stat-head"><span>Points</span><i class="bi bi-trophy" aria-hidden="true"></i></div>
+                                    <strong class="hub-stat-value" id="ctf-points">0</strong>
+                                    <span class="hub-stat-label" id="ctf-points-total">of 1,400</span>
+                                </article>
+                                <article class="hub-stat hub-stat--cyan">
+                                    <div class="hub-stat-head"><span>Solved</span><i class="bi bi-flag" aria-hidden="true"></i></div>
+                                    <strong class="hub-stat-value" id="ctf-solved">0</strong>
+                                    <span class="hub-stat-label">of 12 challenges</span>
+                                </article>
+                                <article class="hub-stat hub-stat--warning">
+                                    <div class="hub-stat-head"><span>Completion</span><i class="bi bi-graph-up" aria-hidden="true"></i></div>
+                                    <strong class="hub-stat-value" id="ctf-completion">0%</strong>
+                                    <span class="hub-stat-label">All categories</span>
+                                </article>
+                            </div>
+                            <div class="hub-progress-label mt-3">
+                                <span>Overall challenge progress</span>
+                                <span id="ctf-progress-text">0 / 12</span>
+                            </div>
+                            <div class="hub-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                 aria-valuenow="0" id="ctf-progress">
+                                <div class="hub-progress-bar" id="ctf-progress-bar"></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DANH SÁCH VÀ CHI TIẾT ================= -->
+    <section class="hub-section">
+        <div class="container">
+            <div class="hub-toolbar mb-3">
+                <div class="hub-field">
+                    <label class="hub-form-label" for="ctf-category-filter">Category</label>
+                    <select class="form-select hub-form-select" id="ctf-category-filter">
+                        <option value="all">All categories</option>
+                        <option value="network">Network Security</option>
+                        <option value="web">Web Security</option>
+                        <option value="linux">Linux &amp; CLI</option>
+                        <option value="crypto">Cryptography</option>
+                    </select>
+                </div>
+                <div class="hub-field">
+                    <label class="hub-form-label" for="ctf-difficulty-filter">Difficulty</label>
+                    <select class="form-select hub-form-select" id="ctf-difficulty-filter">
+                        <option value="all">All levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="hub-field">
+                    <label class="hub-form-label" for="ctf-search">Search</label>
+                    <input class="form-control hub-form-control" id="ctf-search" type="search"
+                           placeholder="Search challenge titles…">
+                </div>
+                <button class="btn btn-hub-ghost" type="button" id="ctf-clear-filters">
+                    <i class="bi bi-x-circle" aria-hidden="true"></i> Clear
+                </button>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <section class="hub-panel h-100" aria-labelledby="ctf-list-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="ctf-list-title">Challenges</h2>
+                                <p id="ctf-result-count">Showing 12 challenges</p>
+                            </div>
+                            <span class="hub-chip">Select one to open</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="ctf-list hub-scroll" id="ctf-challenge-list"></div>
+                        </div>
+                    </section>
+                </div>
+                <div class="col-lg-5">
+                    <section class="hub-panel ctf-detail" aria-labelledby="ctf-detail-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="ctf-detail-title">Challenge details</h2>
+                                <p>Read the brief, submit a flag, or reveal a hint.</p>
+                            </div>
+                        </div>
+                        <div class="hub-panel-body" id="ctf-detail-body">
+                            <div class="hub-empty">
+                                <i class="bi bi-flag" aria-hidden="true"></i>
+                                <p>Select a challenge from the list to begin.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BẢNG XẾP HẠNG CỤC BỘ ================= -->
+    <section class="hub-section hub-section--last">
+        <div class="container">
+            <section class="hub-panel" aria-labelledby="ctf-leaderboard-title">
+                <div class="hub-panel-head">
+                    <div>
+                        <h2 id="ctf-leaderboard-title">Local leaderboard</h2>
+                        <p>Only this browser's score is available without a backend.</p>
+                    </div>
+                    <span class="hub-chip hub-chip--cyan">Single-device demo</span>
+                </div>
+                <div class="hub-panel-body">
+                    <div class="table-responsive">
+                        <table class="table leaderboard-table">
+                            <caption class="visually-hidden">Local CTF leaderboard</caption>
+                            <thead>
+                                <tr><th>Rank</th><th>Player</th><th>Score</th><th>Solved</th><th>Last update</th></tr>
+                            </thead>
+                            <tbody id="ctf-leaderboard-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="hub-notice mt-3" role="note">
+                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                        <span>
+                            This is a real local scoreboard, not a fabricated global ranking. A shared class
+                            leaderboard would require a backend to collect and verify scores from multiple devices.
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<!-- ================= FOOTER DÙNG CHUNG ================= -->
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="row g-4 py-5">
+            <div class="col-lg-4">
+                <a class="footer-brand" href="index.html">CyberLens<span class="text-accent">_</span></a>
+                <p class="footer-tagline">See how security works.</p>
+                <p class="footer-text">
+                    A student project that turns cybersecurity concepts into simple, visual explanations.
+                </p>
+                <div class="social-links mt-3">
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#tools">Tools</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="threat-intelligence.html">Cybersecurity Hub</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="how-it-works.html#firewall">Firewall</a></li>
+                    <li><a href="how-it-works.html#vpn">VPN</a></li>
+                    <li><a href="how-it-works.html#nmap">Nmap</a></li>
+                    <li><a href="how-it-works.html#wireshark">Wireshark</a></li>
+                    <li><a href="index.html#advanced-tools">Advanced Tools</a></li>
+                    <li><a href="index.html#kali-linux">Kali Linux</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="footer-title">Contact</h3>
+                <p class="footer-text mb-2">
+                    Lê Gia Thịnh<br>
+                    Class: JSB19
+                </p>
+                <a class="footer-email" href="mailto:legiathinh@example.com">legiathinh@example.com</a>
+                <p class="footer-note mt-3">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    Final course project
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 CyberLens. Educational website—for academic purposes only.</p>
+            <p class="mb-0">Built with HTML, CSS &amp; Bootstrap 5.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="js/hub-common.js" defer></script>
+<script src="js/ctf.js" defer></script>
+</body>
+</html>

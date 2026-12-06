@@ -20,6 +20,7 @@
 
     <!-- CSS riêng của dự án -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hub.css">
 </head>
 <body>
 
@@ -40,6 +41,21 @@
             <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="index.html#tools">Tools</a></li>
+                <li class="nav-item dropdown hub-menu">
+                    <button class="nav-link dropdown-toggle hub-toggle" id="cyberHubDropdown" type="button"
+                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+                        Cybersecurity Hub
+                    </button>
+                    <ul class="dropdown-menu hub-dropdown" aria-labelledby="cyberHubDropdown">
+                        <li><a class="dropdown-item" data-hub-link href="threat-intelligence.html"><i class="bi bi-globe2" aria-hidden="true"></i><span>Threat Intelligence<small>Live NVD/KEV feed + educational threat views</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="simulator.html"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Interactive Simulator<small>Firewall, VPN, and port scanning labs</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="ctf.html"><i class="bi bi-flag" aria-hidden="true"></i><span>CTF Challenges<small>Validate flags and track your score</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="learning.html"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Learning Paths<small>Courses, progress, bookmarks, certificates</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="quiz.html"><i class="bi bi-patch-question" aria-hidden="true"></i><span>Cybersecurity Quiz<small>Randomized questions and explanations</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="playground.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Command Playground<small>Safe Linux and Nmap simulation</small></span></a></li>
+                    </ul>
+                </li>
                 <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
                 <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
             </ul>
@@ -159,6 +175,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="index.html#tools">Tools</a></li>
                     <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="threat-intelligence.html">Cybersecurity Hub</a></li>
                     <li><a href="login.html">Login</a></li>
                     <li><a href="register.html">Register</a></li>
                 </ul>
@@ -203,5 +220,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
+<script src="js/hub-common.js" defer></script>
 </body>
 </html>

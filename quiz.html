@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CyberLens cybersecurity quiz with randomized questions, instant explanations, score history, and local performance statistics.">
+    <title>Cybersecurity Quiz — CyberLens</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR DÙNG CHUNG ================= -->
+<nav class="navbar navbar-expand-lg cyber-navbar sticky-top" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="CyberLens home">
+            <span class="brand-mark"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i></span>
+            <span>CyberLens<span class="brand-cursor">_</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#tools">Tools</a></li>
+                <li class="nav-item dropdown hub-menu">
+                    <button class="nav-link dropdown-toggle hub-toggle active" id="cyberHubDropdown" type="button"
+                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+                        Cybersecurity Hub
+                    </button>
+                    <ul class="dropdown-menu hub-dropdown" aria-labelledby="cyberHubDropdown">
+                        <li><a class="dropdown-item" data-hub-link href="threat-intelligence.html"><i class="bi bi-globe2" aria-hidden="true"></i><span>Threat Intelligence<small>Live NVD/KEV feed + educational threat views</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="simulator.html"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Interactive Simulator<small>Firewall, VPN, and port scanning labs</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="ctf.html"><i class="bi bi-flag" aria-hidden="true"></i><span>CTF Challenges<small>Validate flags and track your score</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="learning.html"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Learning Paths<small>Courses, progress, bookmarks, certificates</small></span></a></li>
+                        <li><a class="dropdown-item active" data-hub-link aria-current="page" href="quiz.html"><i class="bi bi-patch-question" aria-hidden="true"></i><span>Cybersecurity Quiz<small>Randomized questions and explanations</small></span></a></li>
+                        <li><a class="dropdown-item" data-hub-link href="playground.html"><i class="bi bi-terminal" aria-hidden="true"></i><span>Command Playground<small>Safe Linux and Nmap simulation</small></span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex flex-column flex-lg-row gap-2 nav-actions">
+                <a href="login.html" class="btn btn-outline-accent">Login</a>
+                <a href="register.html" class="btn btn-accent">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ================= TIÊU ĐỀ ================= -->
+    <header class="page-hero hub-hero">
+        <div class="container">
+            <ol class="hub-breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Cybersecurity Hub</li>
+                <li>Cybersecurity Quiz</li>
+            </ol>
+            <p class="section-kicker">// KNOWLEDGE CHECK</p>
+            <h1 class="page-title">Test what you <span class="text-accent">understand</span></h1>
+            <p class="page-subtitle">
+                Answer randomized questions across networking, Linux, ethical hacking, and security tools.
+                Every answer gets an immediate explanation, and your history stays on this device.
+            </p>
+            <div class="hub-actions">
+                <span class="hub-status-pill is-live">
+                    <span class="hub-status-dot" aria-hidden="true"></span>
+                    Local quiz engine
+                </span>
+                <span class="hub-chip">24 questions · 4 topics · 3 levels</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hub-section hub-section--last">
+        <div class="container">
+            <div class="row g-3">
+                <!-- Cột quiz chính -->
+                <div class="col-lg-8">
+                    <!-- Thiết lập quiz -->
+                    <section class="hub-panel" id="quiz-setup" aria-labelledby="quiz-setup-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="quiz-setup-title">Start a quiz</h2>
+                                <p>Questions and answer positions are shuffled for each attempt.</p>
+                            </div>
+                            <span class="hub-chip" id="quiz-context">Custom session</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div id="quiz-query-note"></div>
+                            <form id="quiz-setup-form">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="hub-form-label" for="quiz-topic">Topic</label>
+                                        <select class="form-select hub-form-select" id="quiz-topic">
+                                            <option value="all">All topics</option>
+                                            <option value="networking">Networking</option>
+                                            <option value="linux">Linux</option>
+                                            <option value="ethical-hacking">Ethical hacking</option>
+                                            <option value="security-tools">Security tools</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="hub-form-label" for="quiz-difficulty">Difficulty</label>
+                                        <select class="form-select hub-form-select" id="quiz-difficulty">
+                                            <option value="all">All levels</option>
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="hub-form-label" for="quiz-count">Questions</label>
+                                        <select class="form-select hub-form-select" id="quiz-count">
+                                            <option value="5">5 questions</option>
+                                            <option value="8" selected>8 questions</option>
+                                            <option value="10">10 questions</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                                    <button class="btn btn-accent" type="submit" id="quiz-start-button">
+                                        <i class="bi bi-play-fill" aria-hidden="true"></i> Start quiz
+                                    </button>
+                                    <span class="hub-small hub-muted" id="quiz-available">
+                                        24 questions available
+                                    </span>
+                                </div>
+                            </form>
+                            <div class="hub-notice mt-3" role="note">
+                                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                                <span>
+                                    The quiz is an educational self-check, not a certification exam. If a lesson
+                                    sends you here with a topic and difficulty, the session uses those filters.
+                                </span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Phiên quiz -->
+                    <section class="hub-panel is-hidden" id="quiz-session" aria-labelledby="quiz-question-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="quiz-question-title">Question</h2>
+                                <p id="quiz-session-meta">Topic · difficulty</p>
+                            </div>
+                            <span class="hub-chip hub-chip--accent" id="quiz-session-score">0 points</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="quiz-progress mb-3">
+                                <span class="hub-small hub-muted" id="quiz-progress-text">1 / 8</span>
+                                <div class="hub-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                     aria-valuenow="0" id="quiz-progress">
+                                    <div class="hub-progress-bar" id="quiz-progress-bar"></div>
+                                </div>
+                                <span class="hub-small hub-mono text-accent" id="quiz-score-value">0</span>
+                            </div>
+                            <div id="quiz-question-container"></div>
+                            <div id="quiz-feedback" aria-live="polite"></div>
+                            <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+                                <button class="btn btn-hub-ghost" type="button" id="quiz-quit">
+                                    Exit quiz
+                                </button>
+                                <button class="btn btn-accent is-hidden" type="button" id="quiz-next">
+                                    Next question <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Kết quả -->
+                    <section class="hub-panel is-hidden" id="quiz-result" aria-labelledby="quiz-result-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="quiz-result-title">Quiz result</h2>
+                                <p id="quiz-result-meta">Your session is complete.</p>
+                            </div>
+                            <span class="hub-chip hub-chip--cyan" id="quiz-result-badge">Complete</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="text-center py-3">
+                                <p class="hub-kicker">// FINAL SCORE</p>
+                                <div class="quiz-score text-accent" id="quiz-result-score">0%</div>
+                                <p class="hub-muted mt-2 mb-1" id="quiz-result-fraction">0 of 0 correct</p>
+                                <p class="hub-small" id="quiz-result-message"></p>
+                            </div>
+                            <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                                <button class="btn btn-accent" type="button" id="quiz-retry">
+                                    <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Try again
+                                </button>
+                                <button class="btn btn-outline-accent" type="button" id="quiz-new-settings">
+                                    Change settings
+                                </button>
+                            </div>
+                            <h3 class="h6">Answer review</h3>
+                            <div id="quiz-review"></div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Cột thống kê -->
+                <div class="col-lg-4">
+                    <section class="hub-panel mb-3" aria-labelledby="quiz-stats-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="quiz-stats-title">Performance</h2>
+                                <p>Based on this browser's history.</p>
+                            </div>
+                            <span class="hub-chip">Local</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <label class="hub-form-label" for="quiz-player-name">Display name</label>
+                            <div class="ctf-flag-row mb-3">
+                                <input class="form-control hub-form-control" id="quiz-player-name"
+                                       maxlength="40" autocomplete="nickname" value="CyberLens Student">
+                                <button class="btn btn-outline-accent" type="button" id="quiz-save-name">Save</button>
+                            </div>
+                            <div class="hub-stats">
+                                <article class="hub-stat">
+                                    <div class="hub-stat-head"><span>Quizzes</span><i class="bi bi-journal-text" aria-hidden="true"></i></div>
+                                    <strong class="hub-stat-value" id="quiz-total-sessions">0</strong>
+                                    <span class="hub-stat-label">Completed</span>
+                                </article>
+                                <article class="hub-stat hub-stat--cyan">
+                                    <div class="hub-stat-head"><span>Best</span><i class="bi bi-trophy" aria-hidden="true"></i></div>
+                                    <strong class="hub-stat-value" id="quiz-best-score">0%</strong>
+                                    <span class="hub-stat-label">Highest result</span>
+                                </article>
+                                <article class="hub-stat hub-stat--warning">
+                                    <div class="hub-stat-head"><span>Average</span><i class="bi bi-bar-chart" aria-hidden="true"></i></div>
+                                    <strong class="hub-stat-value" id="quiz-average-score">0%</strong>
+                                    <span class="hub-stat-label">All attempts</span>
+                                </article>
+                                <article class="hub-stat">
+                                    <div class="hub-stat-head"><span>Correct</span><i class="bi bi-check2-circle" aria-hidden="true"></i></div>
+                                    <strong class="hub-stat-value" id="quiz-total-correct">0</strong>
+                                    <span class="hub-stat-label" id="quiz-total-answered">of 0 answers</span>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="hub-panel" aria-labelledby="quiz-leaderboard-title">
+                        <div class="hub-panel-head">
+                            <div>
+                                <h2 id="quiz-leaderboard-title">Local leaderboard</h2>
+                                <p>One browser, one verified local record.</p>
+                            </div>
+                            <span class="hub-chip hub-chip--cyan">No backend</span>
+                        </div>
+                        <div class="hub-panel-body">
+                            <div class="table-responsive">
+                                <table class="table leaderboard-table">
+                                    <caption class="visually-hidden">Local quiz leaderboard</caption>
+                                    <thead><tr><th>Rank</th><th>Player</th><th>Best</th><th>Quizzes</th></tr></thead>
+                                    <tbody id="quiz-leaderboard-body"></tbody>
+                                </table>
+                            </div>
+                            <p class="hub-small hub-muted mt-2 mb-0">
+                                A shared class leaderboard needs a backend. This table shows only your real local score.
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Lịch sử -->
+            <section class="hub-panel mt-3" aria-labelledby="quiz-history-title">
+                <div class="hub-panel-head">
+                    <div>
+                        <h2 id="quiz-history-title">Quiz history</h2>
+                        <p>Up to 100 completed sessions are stored in this browser.</p>
+                    </div>
+                    <button class="btn btn-hub-danger btn-sm" type="button" id="quiz-clear-history">
+                        <i class="bi bi-trash3" aria-hidden="true"></i> Clear history
+                    </button>
+                </div>
+                <div class="hub-panel-body">
+                    <div class="table-responsive">
+                        <table class="table quiz-history">
+                            <caption class="visually-hidden">Previous quiz results</caption>
+                            <thead>
+                                <tr><th>Date</th><th>Topic</th><th>Level</th><th>Score</th><th>Result</th><th>Time</th></tr>
+                            </thead>
+                            <tbody id="quiz-history-body">
+                                <tr><td colspan="6" class="text-center hub-muted py-4">No quiz history yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<!-- ================= FOOTER DÙNG CHUNG ================= -->
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="row g-4 py-5">
+            <div class="col-lg-4">
+                <a class="footer-brand" href="index.html">CyberLens<span class="text-accent">_</span></a>
+                <p class="footer-tagline">See how security works.</p>
+                <p class="footer-text">
+                    A student project that turns cybersecurity concepts into simple, visual explanations.
+                </p>
+                <div class="social-links mt-3">
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#tools">Tools</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="threat-intelligence.html">Cybersecurity Hub</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h3 class="footer-title">Tools</h3>
+                <ul class="footer-links">
+                    <li><a href="how-it-works.html#firewall">Firewall</a></li>
+                    <li><a href="how-it-works.html#vpn">VPN</a></li>
+                    <li><a href="how-it-works.html#nmap">Nmap</a></li>
+                    <li><a href="how-it-works.html#wireshark">Wireshark</a></li>
+                    <li><a href="index.html#advanced-tools">Advanced Tools</a></li>
+                    <li><a href="index.html#kali-linux">Kali Linux</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="footer-title">Contact</h3>
+                <p class="footer-text mb-2">
+                    Lê Gia Thịnh<br>
+                    Class: JSB19
+                </p>
+                <a class="footer-email" href="mailto:legiathinh@example.com">legiathinh@example.com</a>
+                <p class="footer-note mt-3">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    Final course project
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 CyberLens. Educational website—for academic purposes only.</p>
+            <p class="mb-0">Built with HTML, CSS &amp; Bootstrap 5.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="js/hub-common.js" defer></script>
+<script src="js/quiz.js" defer></script>
+</body>
+</html>

@@ -15,5 +15,12 @@ license. They were cropped and resized for this class project.
 | `card-wireshark.jpg` | Tima Miroshnichenko | [Close-Up View of System Hacking](https://www.pexels.com/photo/close-up-view-of-system-hacking-in-a-monitor-5380664/) |
 | `card-nmap.jpg` | panumas nikhomkhai | [IT Technician in a Server Room](https://www.pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/) |
 | `card-password-manager.jpg` | Felipe Balduino | [Tablet Password Screen](https://www.pexels.com/photo/a-person-looking-at-a-tablet-screen-with-password-9578527/) |
+| `card-metasploit.jpg` | Tima Miroshnichenko | [Man in Black Hoodie Looking at a Computer Monitor](https://www.pexels.com/photo/man-in-black-hoodie-sitting-on-chair-looking-at-computer-monitor-5380585/) |
+| `card-burp-suite.jpg` | Daniil Komov | [Close-up of Computer Screen With Code Display](https://www.pexels.com/photo/close-up-of-computer-screen-with-code-display-34803999/) |
+| `card-john-the-ripper.jpg` | Tima Miroshnichenko | [Person Typing on a Keyboard](https://www.pexels.com/photo/person-typing-on-keyboard-5380633/) |
+| `card-hashcat.jpg` | Sergei Starostin | [Close Up of Computer Part](https://www.pexels.com/photo/close-up-of-computer-part-6704953/) |
+| `card-owasp-zap.jpg` | MASUD GAANWALA | [Web Developer Working on a Laptop at an Office Desk](https://www.pexels.com/photo/web-developer-working-on-laptop-at-office-desk-35184836/) |
+| `card-gobuster.jpg` | Dan Davison | [Close-up of Code on a Computer Screen](https://www.pexels.com/photo/close-up-of-code-on-computer-screen-41389954/) |
+| `card-sqlmap.jpg` | Tima Miroshnichenko | [Person Using a Computer](https://www.pexels.com/photo/person-using-computer-5380603/) |
 
 The `diagram-*.jpg` images are explanatory diagrams made for this project.

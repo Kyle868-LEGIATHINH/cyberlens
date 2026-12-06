@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="See how firewalls, VPNs, antivirus software, Wireshark, Nmap, and password managers work — explained step by step for beginners.">
+    <meta name="description" content="See how 13 cybersecurity tools work — from firewalls and VPNs to Metasploit, Burp Suite, Hashcat, OWASP ZAP, Gobuster, and SQLMap — explained step by step for beginners.">
     <title>How It Works — CyberLens</title>
 
     <!-- Google Fonts -->
@@ -58,8 +58,8 @@
             <p class="section-kicker">// VISUAL EXPLAINERS</p>
             <h1 class="page-title">How It <span class="text-accent">Works</span></h1>
             <p class="page-subtitle">
-                Follow each tool step by step. The diagrams and numbered cards show what happens to your data
-                behind the screen—without the jargon.
+                Follow each essential and advanced tool step by step. The visuals and numbered cards show what
+                happens behind the screen—without the jargon.
             </p>
 
             <!-- Liên kết nhanh đến từng công cụ -->
@@ -70,6 +70,13 @@
                 <a href="#wireshark">04 Wireshark</a>
                 <a href="#nmap">05 Nmap</a>
                 <a href="#password-manager">06 Password Manager</a>
+                <a href="#metasploit">07 Metasploit</a>
+                <a href="#burp-suite">08 Burp Suite</a>
+                <a href="#john-the-ripper">09 John the Ripper</a>
+                <a href="#hashcat">10 Hashcat</a>
+                <a href="#owasp-zap">11 OWASP ZAP</a>
+                <a href="#gobuster">12 Gobuster</a>
+                <a href="#sqlmap">13 SQLMap</a>
             </nav>
         </div>
     </header>
@@ -459,6 +466,562 @@
         </div>
     </section>
 
+    <!-- ================= NHÓM CÔNG CỤ NÂNG CAO ================= -->
+    <section class="section-padding pb-0" aria-labelledby="advanced-guides-title">
+        <div class="container">
+            <div class="section-heading text-center mx-auto mb-0">
+                <p class="section-kicker">// ADVANCED TOOLKIT</p>
+                <h2 id="advanced-guides-title" class="section-title">Seven tools for deeper labs</h2>
+                <p class="section-subtitle">
+                    These tools are used by security professionals in penetration testing, web application
+                    reviews, password audits, and database assessments. Each guide explains the workflow without
+                    turning it into a step-by-step attack recipe.
+                </p>
+            </div>
+
+            <!-- Nhắc lại giới hạn đạo đức trước các công cụ có thể tác động hệ thống thật -->
+            <div class="lab-alert" role="note">
+                <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+                <p class="mb-0">
+                    <strong>Authorized labs only.</strong> Never point these tools at a public website, school
+                    network, or someone else's device without written permission. Use your own virtual machines,
+                    deliberately vulnerable labs, or an approved test scope.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 07. METASPLOIT ================= -->
+    <section id="metasploit" class="tool-detail" aria-labelledby="metasploit-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5">
+                    <figure class="diagram-frame diagram-frame--photo mb-0">
+                        <img src="images/card-metasploit.jpg" class="img-fluid"
+                             alt="Security researcher working at a computer in a dark lab">
+                        <figcaption class="diagram-badge">FIG. 07</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7">
+                    <p class="section-kicker">07 // METASPLOIT</p>
+                    <h2 id="metasploit-title" class="section-title">From a known weakness to a controlled test</h2>
+                    <p class="section-text">
+                        Metasploit is a framework for organizing security testing. It helps a tester find a
+                        suitable module, configure a target, and record what happened—but only after the test has
+                        been approved.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Confirm the scope</h3>
+                                <p class="step-text">
+                                    Read the written permission, confirm the allowed IP addresses, and decide which
+                                    systems must not be touched.
+                                </p>
+                            </div>
+                            <i class="bi bi-clipboard2-check step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Choose a module</h3>
+                                <p class="step-text">
+                                    Search for a module that matches the known weakness and verify that its purpose
+                                    fits the approved test.
+                                </p>
+                            </div>
+                            <i class="bi bi-boxes step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Set the options</h3>
+                                <p class="step-text">
+                                    Enter the target, port, and other required values. Check the settings twice
+                                    before running anything.
+                                </p>
+                            </div>
+                            <i class="bi bi-sliders step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Test, stop, and report</h3>
+                                <p class="step-text">
+                                    Run only the minimum test needed, capture evidence, and report the result so
+                                    the owner can fix the weakness.
+                                </p>
+                            </div>
+                            <i class="bi bi-file-earmark-check step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 08. BURP SUITE ================= -->
+    <section id="burp-suite" class="tool-detail tool-detail-alt" aria-labelledby="burp-suite-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5 order-lg-2">
+                    <figure class="diagram-frame diagram-frame--photo mb-0">
+                        <img src="images/card-burp-suite.jpg" class="img-fluid"
+                             alt="Close-up of application debugging output on a computer screen">
+                        <figcaption class="diagram-badge">FIG. 08</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7 order-lg-1">
+                    <p class="section-kicker">08 // BURP SUITE</p>
+                    <h2 id="burp-suite-title" class="section-title">See and change requests before they reach the app</h2>
+                    <p class="section-text">
+                        Burp Suite sits between your browser and a web application as an intercepting proxy. It
+                        lets a tester read requests, change values, and compare responses in an approved testing
+                        environment.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Set the proxy and scope</h3>
+                                <p class="step-text">
+                                    Connect the browser to Burp and limit the scope to the application you have
+                                    permission to test.
+                                </p>
+                            </div>
+                            <i class="bi bi-diagram-3 step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Intercept a request</h3>
+                                <p class="step-text">
+                                    Pause a request so you can inspect its path, headers, cookies, and form values.
+                                </p>
+                            </div>
+                            <i class="bi bi-pause-circle step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Inspect and replay</h3>
+                                <p class="step-text">
+                                    Send the request to Repeater, change one value at a time, and observe how the
+                                    server responds.
+                                </p>
+                            </div>
+                            <i class="bi bi-arrow-repeat step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Verify and report</h3>
+                                <p class="step-text">
+                                    Confirm the behavior, save the evidence, and explain how the developer should
+                                    fix and retest it.
+                                </p>
+                            </div>
+                            <i class="bi bi-clipboard2-data step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 09. JOHN THE RIPPER ================= -->
+    <section id="john-the-ripper" class="tool-detail" aria-labelledby="john-the-ripper-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5">
+                    <figure class="diagram-frame diagram-frame--photo mb-0">
+                        <img src="images/card-john-the-ripper.jpg" class="img-fluid"
+                             alt="Person typing on a colorful keyboard in a darkened room">
+                        <figcaption class="diagram-badge">FIG. 09</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7">
+                    <p class="section-kicker">09 // JOHN THE RIPPER</p>
+                    <h2 id="john-the-ripper-title" class="section-title">Audit weak passwords from hashes</h2>
+                    <p class="section-text">
+                        John the Ripper is a password-auditing tool. It tests likely password candidates against
+                        password hashes so defenders can find accounts that need stronger passwords.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Obtain authorized hashes</h3>
+                                <p class="step-text">
+                                    Work only with hashes supplied for an approved audit, and protect them like any
+                                    other sensitive file.
+                                </p>
+                            </div>
+                            <i class="bi bi-file-lock2 step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Identify the hash format</h3>
+                                <p class="step-text">
+                                    Check which algorithm and format produced the hash so the correct mode can be
+                                    used.
+                                </p>
+                            </div>
+                            <i class="bi bi-fingerprint step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Run a wordlist and rules</h3>
+                                <p class="step-text">
+                                    John tries common passwords and simple transformations such as adding digits or
+                                    changing capitalization.
+                                </p>
+                            </div>
+                            <i class="bi bi-list-check step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Fix the weak accounts</h3>
+                                <p class="step-text">
+                                    Report which accounts failed the audit, require stronger passwords, and
+                                    encourage a password manager.
+                                </p>
+                            </div>
+                            <i class="bi bi-shield-check step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 10. HASHCAT ================= -->
+    <section id="hashcat" class="tool-detail tool-detail-alt" aria-labelledby="hashcat-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5 order-lg-2">
+                    <figure class="diagram-frame diagram-frame--photo mb-0">
+                        <img src="images/card-hashcat.jpg" class="img-fluid"
+                             alt="Close-up of a graphics card with three cooling fans on a black background">
+                        <figcaption class="diagram-badge">FIG. 10</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7 order-lg-1">
+                    <p class="section-kicker">10 // HASHCAT</p>
+                    <h2 id="hashcat-title" class="section-title">Use GPU power for password auditing</h2>
+                    <p class="section-text">
+                        Hashcat tests password candidates very quickly by using graphics processors. In a
+                        legitimate audit, that speed helps uncover weak passwords before an attacker does.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Confirm scope and hash mode</h3>
+                                <p class="step-text">
+                                    Verify the authorization and identify the exact hash type so the correct mode
+                                    is selected.
+                                </p>
+                            </div>
+                            <i class="bi bi-check2-square step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Choose an attack mode</h3>
+                                <p class="step-text">
+                                    Select a wordlist, mask, or rule-based approach that matches the purpose of the
+                                    audit.
+                                </p>
+                            </div>
+                            <i class="bi bi-grid-3x3-gap step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Monitor the workload</h3>
+                                <p class="step-text">
+                                    Watch GPU temperature, speed, and progress so the machine stays stable during
+                                    the test.
+                                </p>
+                            </div>
+                            <i class="bi bi-speedometer2 step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Report and rotate</h3>
+                                <p class="step-text">
+                                    Share only the findings the owner needs, then rotate any password that was
+                                    successfully recovered.
+                                </p>
+                            </div>
+                            <i class="bi bi-arrow-clockwise step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 11. OWASP ZAP ================= -->
+    <section id="owasp-zap" class="tool-detail" aria-labelledby="owasp-zap-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5">
+                    <figure class="diagram-frame diagram-frame--photo mb-0">
+                        <img src="images/card-owasp-zap.jpg" class="img-fluid"
+                             alt="Web developer working on a laptop beside a camera at a desk">
+                        <figcaption class="diagram-badge">FIG. 11</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7">
+                    <p class="section-kicker">11 // OWASP ZAP</p>
+                    <h2 id="owasp-zap-title" class="section-title">Scan a web app from the outside</h2>
+                    <p class="section-text">
+                        OWASP ZAP is an open-source web application scanner and proxy. It explores an application,
+                        observes its traffic, and looks for common security mistakes.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Define the target scope</h3>
+                                <p class="step-text">
+                                    Add only the approved domain or local lab URL, then confirm that the scanner
+                                    cannot wander outside that scope.
+                                </p>
+                            </div>
+                            <i class="bi bi-bullseye step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Crawl and scan passively</h3>
+                                <p class="step-text">
+                                    ZAP follows links and reviews the traffic it sees without sending extra attack
+                                    requests.
+                                </p>
+                            </div>
+                            <i class="bi bi-diagram-2 step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Use active scans carefully</h3>
+                                <p class="step-text">
+                                    Active scanning sends test payloads. Run it only against a system included in
+                                    the approved scope.
+                                </p>
+                            </div>
+                            <i class="bi bi-radar step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Triage, fix, and retest</h3>
+                                <p class="step-text">
+                                    Review each alert, remove false positives, prioritize real issues, and rerun
+                                    the test after the developer fixes them.
+                                </p>
+                            </div>
+                            <i class="bi bi-wrench-adjustable step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 12. GOBUSTER ================= -->
+    <section id="gobuster" class="tool-detail tool-detail-alt" aria-labelledby="gobuster-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5 order-lg-2">
+                    <figure class="diagram-frame diagram-frame--photo mb-0">
+                        <img src="images/card-gobuster.jpg" class="img-fluid"
+                             alt="Close-up of programming code on a computer monitor">
+                        <figcaption class="diagram-badge">FIG. 12</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7 order-lg-1">
+                    <p class="section-kicker">12 // GOBUSTER</p>
+                    <h2 id="gobuster-title" class="section-title">Discover hidden paths with wordlists</h2>
+                    <p class="section-text">
+                        Gobuster uses wordlists to request possible directory, file, or subdomain names. The
+                        responses help a tester find content that is not linked in the normal navigation.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Choose the target and mode</h3>
+                                <p class="step-text">
+                                    Select directory, DNS, or another supported mode, then confirm the target is in
+                                    the approved scope.
+                                </p>
+                            </div>
+                            <i class="bi bi-signpost-split step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Prepare a wordlist</h3>
+                                <p class="step-text">
+                                    Use a focused list of likely names instead of an enormous list that creates
+                                    unnecessary traffic.
+                                </p>
+                            </div>
+                            <i class="bi bi-list-ul step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Filter the responses</h3>
+                                <p class="step-text">
+                                    Ignore expected errors and redirects, then pay attention to unusual status
+                                    codes and content lengths.
+                                </p>
+                            </div>
+                            <i class="bi bi-funnel step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Review and harden</h3>
+                                <p class="step-text">
+                                    Check whether an exposed path should be private, then remove old files, add
+                                    access controls, or update the server configuration.
+                                </p>
+                            </div>
+                            <i class="bi bi-shield-lock step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 13. SQLMAP ================= -->
+    <section id="sqlmap" class="tool-detail" aria-labelledby="sqlmap-title">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-5">
+                    <figure class="diagram-frame diagram-frame--photo mb-0">
+                        <img src="images/card-sqlmap.jpg" class="img-fluid"
+                             alt="Security researcher monitoring several code-filled screens in a dark room">
+                        <figcaption class="diagram-badge">FIG. 13</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-lg-7">
+                    <p class="section-kicker">13 // SQLMAP</p>
+                    <h2 id="sqlmap-title" class="section-title">Test database inputs safely</h2>
+                    <p class="section-text">
+                        SQLMap is an open-source tool that automates the detection of SQL injection weaknesses. It
+                        belongs in an approved web application assessment—not on a public site you do not own.
+                    </p>
+
+                    <ol class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Verify permission and backups</h3>
+                                <p class="step-text">
+                                    Confirm written authorization, agree on testing hours, and make sure the owner
+                                    has a restorable backup before any database test.
+                                </p>
+                            </div>
+                            <i class="bi bi-file-earmark-lock step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Choose one test parameter</h3>
+                                <p class="step-text">
+                                    Give SQLMap a URL or request containing a single input you are allowed to test,
+                                    such as a search field in a local lab.
+                                </p>
+                            </div>
+                            <i class="bi bi-input-cursor step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Detect and fingerprint</h3>
+                                <p class="step-text">
+                                    Let the tool identify whether the input is injectable and what database type is
+                                    responding. Stop at the minimum evidence needed.
+                                </p>
+                            </div>
+                            <i class="bi bi-database-check step-icon" aria-hidden="true"></i>
+                        </li>
+
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h3 class="step-title">Report and fix the query</h3>
+                                <p class="step-text">
+                                    Document the affected input, then help the developer use parameterized queries,
+                                    validation, and least-privilege database accounts.
+                                </p>
+                            </div>
+                            <i class="bi bi-code-square step-icon" aria-hidden="true"></i>
+                        </li>
+                    </ol>
+
+                    <p class="section-text mt-4 mb-0">
+                        <strong>Safety:</strong> Do not dump user data, change records, or test third-party
+                        websites. SQL injection testing can damage a database even when the command looks harmless.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ================= CTA CUỐI TRANG ================= -->
     <section class="section-padding">
         <div class="container">
@@ -517,6 +1080,8 @@
                     <li><a href="#wireshark">Wireshark</a></li>
                     <li><a href="#nmap">Nmap</a></li>
                     <li><a href="#password-manager">Password Manager</a></li>
+                    <li><a href="index.html#advanced-tools">Advanced Tools</a></li>
+                    <li><a href="index.html#kali-linux">Kali Linux</a></li>
                 </ul>
             </div>
 

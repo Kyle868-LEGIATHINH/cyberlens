@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="CyberLens — See how security works. A beginner-friendly website that explains cybersecurity tools with simple visuals and diagrams.">
+    <meta name="description" content="CyberLens — See how security works. A beginner-friendly website that explains essential and advanced cybersecurity tools with real visuals, diagrams, and Kali Linux.">
     <title>CyberLens — See how security works</title>
 
     <!-- Google Fonts: Fira Code cho tiêu đề, Poppins cho nội dung -->
@@ -127,7 +127,7 @@
                                         Think like a white-hat hacker: learn how attackers scan, probe, and test
                                         systems so you can recognize the signs and defend better.
                                     </p>
-                                    <a href="how-it-works.html#nmap" class="btn btn-accent btn-lg">See How Nmap Works</a>
+                                    <a href="#advanced-tools" class="btn btn-accent btn-lg">Explore Advanced Tools</a>
                                 </div>
                             </div>
                         </div>
@@ -160,8 +160,8 @@
                 </div>
                 <div class="col-lg-7">
                     <p class="intro-lead">
-                        CyberLens is an educational website that introduces common cybersecurity tools and explains
-                        how they work through clear visuals and diagrams.
+                        CyberLens is an educational website that introduces essential and advanced cybersecurity
+                        tools and explains how they work through clear visuals and diagrams.
                     </p>
                     <p class="text-muted-custom">
                         It is designed for students, beginners, and anyone who wants to understand security without
@@ -176,14 +176,14 @@
                     <div class="row g-3">
                         <div class="col-4">
                             <div class="stat-card">
-                                <span class="stat-number">6</span>
-                                <span class="stat-label">Core tools</span>
+                                <span class="stat-number">13</span>
+                                <span class="stat-label">Tools explained</span>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="stat-card">
-                                <span class="stat-number">6</span>
-                                <span class="stat-label">Diagrams</span>
+                                <span class="stat-number">13</span>
+                                <span class="stat-label">Tool guides</span>
                             </div>
                         </div>
                         <div class="col-4">
@@ -198,12 +198,12 @@
         </div>
     </section>
 
-    <!-- ================= 4. SÁU THẺ CÔNG CỤ ================= -->
+    <!-- ================= 4. SÁU CÔNG CỤ NỀN TẢNG ================= -->
     <section id="tools" class="section-padding tools-section">
         <div class="container">
             <div class="section-heading text-center mx-auto">
-                <p class="section-kicker">// TOOL LIBRARY</p>
-                <h2 class="section-title">Six tools worth knowing</h2>
+                <p class="section-kicker">// CORE TOOL LIBRARY</p>
+                <h2 class="section-title">Six essential tools</h2>
                 <p class="section-subtitle">
                     Start with the basics. Each card links to a step-by-step visual explanation.
                 </p>
@@ -339,6 +339,270 @@
             </div>
         </div>
     </section>
+
+    <!-- ================= 5. BẢY CÔNG CỤ NÂNG CAO ================= -->
+    <section id="advanced-tools" class="section-padding tools-section advanced-tools-section">
+        <div class="container">
+            <div class="section-heading text-center mx-auto">
+                <p class="section-kicker">// ADVANCED TOOLKIT</p>
+                <h2 class="section-title">Seven tools for deeper labs</h2>
+                <p class="section-subtitle">
+                    These tools are used in penetration testing, web security, database testing, and password
+                    auditing. Learn the workflow before touching a real target.
+                </p>
+            </div>
+
+            <!-- Nhắc người học chỉ thực hành trong phạm vi được phép -->
+            <div class="lab-alert" role="note">
+                <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+                <p class="mb-0">
+                    <strong>Authorized labs only.</strong> Metasploit, Burp Suite, John, Hashcat, ZAP, Gobuster,
+                    and SQLMap can affect real systems. Practice only on machines you own or have written
+                    permission to test.
+                </p>
+            </div>
+
+            <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+
+                <!-- Thẻ Metasploit -->
+                <div class="col">
+                    <article class="card tool-card h-100">
+                        <div class="tool-image-wrap">
+                            <img src="images/card-metasploit.jpg" class="card-img-top"
+                                 alt="Security researcher working at a computer in a dark lab" loading="lazy">
+                            <span class="tool-tag">Exploitation</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">Metasploit</h3>
+                            <p class="card-text">
+                                A framework for testing known weaknesses, managing payloads, and documenting
+                                results in an authorized lab.
+                            </p>
+                            <a href="how-it-works.html#metasploit" class="btn btn-outline-accent mt-auto align-self-start">
+                                View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Thẻ Burp Suite -->
+                <div class="col">
+                    <article class="card tool-card h-100">
+                        <div class="tool-image-wrap">
+                            <img src="images/card-burp-suite.jpg" class="card-img-top"
+                                 alt="Close-up of application debugging output on a computer screen" loading="lazy">
+                            <span class="tool-tag">Web testing</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">Burp Suite</h3>
+                            <p class="card-text">
+                                Intercepts browser traffic so testers can inspect requests, responses, and
+                                application behavior.
+                            </p>
+                            <a href="how-it-works.html#burp-suite" class="btn btn-outline-accent mt-auto align-self-start">
+                                View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Thẻ John the Ripper -->
+                <div class="col">
+                    <article class="card tool-card h-100">
+                        <div class="tool-image-wrap">
+                            <img src="images/card-john-the-ripper.jpg" class="card-img-top"
+                                 alt="Person typing on a colorful keyboard in a darkened room" loading="lazy">
+                            <span class="tool-tag">Hash audit</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">John the Ripper</h3>
+                            <p class="card-text">
+                                Audits password hashes with wordlists and transformation rules to expose weak
+                                credentials during an approved review.
+                            </p>
+                            <a href="how-it-works.html#john-the-ripper" class="btn btn-outline-accent mt-auto align-self-start">
+                                View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Thẻ Hashcat -->
+                <div class="col">
+                    <article class="card tool-card h-100">
+                        <div class="tool-image-wrap">
+                            <img src="images/card-hashcat.jpg" class="card-img-top"
+                                 alt="Close-up of a graphics card with three cooling fans on a black background"
+                                 loading="lazy">
+                            <span class="tool-tag">GPU cracking</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">Hashcat</h3>
+                            <p class="card-text">
+                                Uses GPU acceleration to test password candidates against captured hashes at high
+                                speed.
+                            </p>
+                            <a href="how-it-works.html#hashcat" class="btn btn-outline-accent mt-auto align-self-start">
+                                View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Thẻ OWASP ZAP -->
+                <div class="col">
+                    <article class="card tool-card h-100">
+                        <div class="tool-image-wrap">
+                            <img src="images/card-owasp-zap.jpg" class="card-img-top"
+                                 alt="Web developer working on a laptop beside a camera at a desk" loading="lazy">
+                            <span class="tool-tag">Web scanner</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">OWASP ZAP</h3>
+                            <p class="card-text">
+                                An open-source proxy and scanner that helps testers find common weaknesses in web
+                                applications.
+                            </p>
+                            <a href="how-it-works.html#owasp-zap" class="btn btn-outline-accent mt-auto align-self-start">
+                                View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Thẻ Gobuster -->
+                <div class="col">
+                    <article class="card tool-card h-100">
+                        <div class="tool-image-wrap">
+                            <img src="images/card-gobuster.jpg" class="card-img-top"
+                                 alt="Close-up of programming code on a computer monitor" loading="lazy">
+                            <span class="tool-tag">Enumeration</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">Gobuster</h3>
+                            <p class="card-text">
+                                Searches for hidden directories, files, and subdomains using wordlists and HTTP
+                                responses.
+                            </p>
+                            <a href="how-it-works.html#gobuster" class="btn btn-outline-accent mt-auto align-self-start">
+                                View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Thẻ SQLMap -->
+                <div class="col">
+                    <article class="card tool-card h-100">
+                        <div class="tool-image-wrap">
+                            <img src="images/card-sqlmap.jpg" class="card-img-top"
+                                 alt="Security researcher monitoring several code-filled screens in a dark room"
+                                 loading="lazy">
+                            <span class="tool-tag">Database testing</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">SQLMap</h3>
+                            <p class="card-text">
+                                Automates the detection of SQL injection weaknesses in web applications during an
+                                authorized security assessment.
+                            </p>
+                            <a href="how-it-works.html#sqlmap" class="btn btn-outline-accent mt-auto align-self-start">
+                                View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. KHỐI LỚN GIỚI THIỆU KALI LINUX ================= -->
+    <section id="kali-linux" class="kali-section" aria-labelledby="kali-title">
+        <div class="container">
+            <div class="kali-panel">
+                <div class="row g-5 align-items-center">
+
+                    <div class="col-lg-7">
+                        <p class="section-kicker">// THE OPERATING SYSTEM</p>
+                        <h2 id="kali-title" class="section-title kali-title">
+                            Kali Linux puts the security toolkit in one place.
+                        </h2>
+                        <p class="kali-lead">
+                            Kali Linux is a Debian-based Linux distribution for penetration testing, digital
+                            forensics, and security research. It bundles hundreds of tools—including many of the
+                            tools on this page—into one environment for learning and authorized assessments.
+                        </p>
+
+                        <ul class="kali-points">
+                            <li>
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                                <span>Useful for labs, CTF challenges, forensics, and supervised testing.</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                                <span>Best run in a virtual machine so your main computer stays isolated.</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                                <span>Having the tools does not grant permission—always confirm the scope first.</span>
+                            </li>
+                        </ul>
+
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <div class="kali-fact">
+                                    <strong>Debian</strong>
+                                    <span>Base system</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="kali-fact">
+                                    <strong>Hundreds</strong>
+                                    <span>Security tools</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="kali-fact">
+                                    <strong>Ethics</strong>
+                                    <span>Permission first</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kali-actions">
+                            <a href="https://www.kali.org/docs/introduction/" class="btn btn-accent"
+                               target="_blank" rel="noopener">
+                                Explore Kali Linux <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="how-it-works.html" class="btn btn-outline-accent">See the Tool Flows</a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <!-- Cửa sổ terminal trang trí, không chạy lệnh thật -->
+                        <div class="kali-terminal" role="img"
+                             aria-label="Illustration of a Kali Linux terminal showing a student checking an authorized lab scope">
+                            <div class="kali-terminal-bar">
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-title">kali@cyberlens: ~</span>
+                            </div>
+                            <div class="kali-terminal-body">
+                                <p><span class="terminal-prompt">kali@cyberlens</span>:<span class="terminal-path">~</span>$ whoami</p>
+                                <p class="terminal-output">student</p>
+                                <p><span class="terminal-prompt">kali@cyberlens</span>:<span class="terminal-path">~</span>$ cat scope.txt</p>
+                                <p class="terminal-output">lab.local — authorized</p>
+                                <p><span class="terminal-prompt">kali@cyberlens</span>:<span class="terminal-path">~</span>$ nmap -sV 10.10.10.5</p>
+                                <p class="terminal-ok">✔ host is up</p>
+                                <p class="terminal-ok">✔ 3 services found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <!-- ================= 5. FOOTER ================= -->
@@ -381,6 +645,8 @@
                     <li><a href="how-it-works.html#wireshark">Wireshark</a></li>
                     <li><a href="how-it-works.html#nmap">Nmap</a></li>
                     <li><a href="how-it-works.html#password-manager">Password Manager</a></li>
+                    <li><a href="index.html#advanced-tools">Advanced Tools</a></li>
+                    <li><a href="index.html#kali-linux">Kali Linux</a></li>
                 </ul>
             </div>
 

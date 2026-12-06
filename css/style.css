@@ -496,6 +496,230 @@ a:focus-visible,
     line-height: 1.72;
 }
 
+/* ---------- 6B. CÔNG CỤ NÂNG CAO + KALI LINUX ---------- */
+.advanced-tools-section {
+    background:
+        radial-gradient(circle at 88% 4%, rgba(0, 255, 156, 0.07), transparent 28%),
+        rgba(22, 27, 34, 0.24);
+    border-top: 1px solid rgba(48, 54, 61, 0.55);
+}
+
+/* Hộp nhắc chỉ sử dụng công cụ trong môi trường được phép */
+.lab-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    max-width: 880px;
+    margin: 0 auto 2.3rem;
+    padding: 1rem 1.1rem;
+    color: var(--text-soft);
+    background: rgba(0, 255, 156, 0.045);
+    border: 1px solid rgba(0, 255, 156, 0.2);
+    border-radius: 14px;
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+.lab-alert i {
+    flex-shrink: 0;
+    margin-top: 0.12rem;
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.lab-alert strong {
+    color: var(--text);
+}
+
+.lab-alert--compact {
+    max-width: 760px;
+    margin: 1.6rem 0 0;
+}
+
+/* Khối lớn giới thiệu Kali Linux */
+.kali-section {
+    padding: 0 0 5.5rem;
+}
+
+.kali-panel {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.7rem, 4.8vw, 3.8rem);
+    background:
+        radial-gradient(circle at 90% 16%, rgba(0, 255, 156, 0.14), transparent 30%),
+        linear-gradient(135deg, #111820 0%, var(--surface) 55%, #0D1117 100%);
+    border: 1px solid rgba(0, 255, 156, 0.25);
+    border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.36);
+}
+
+/* Chữ K lớn phía sau tạo dáng cho khối Kali */
+.kali-panel::before {
+    content: "K";
+    position: absolute;
+    right: -0.03em;
+    bottom: -0.22em;
+    color: rgba(0, 255, 156, 0.035);
+    font-family: var(--font-heading);
+    font-size: clamp(18rem, 34vw, 30rem);
+    font-weight: 700;
+    line-height: 0.8;
+    pointer-events: none;
+}
+
+.kali-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 156, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 156, 0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
+    pointer-events: none;
+}
+
+.kali-panel > .row {
+    position: relative;
+    z-index: 1;
+}
+
+.kali-title {
+    max-width: 760px;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.kali-lead {
+    max-width: 690px;
+    color: var(--text-soft);
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+.kali-points {
+    display: grid;
+    gap: 0.65rem;
+    margin: 1.35rem 0 1.6rem;
+    padding: 0;
+    list-style: none;
+}
+
+.kali-points li {
+    display: flex;
+    gap: 0.65rem;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+}
+
+.kali-points i {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    color: var(--accent);
+}
+
+.kali-fact {
+    height: 100%;
+    padding: 0.85rem 0.9rem;
+    background: rgba(13, 17, 23, 0.68);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.kali-fact strong {
+    display: block;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.kali-fact span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.kali-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+}
+
+/* Cửa sổ terminal giả lập cho phần Kali Linux */
+.kali-terminal {
+    overflow: hidden;
+    background: #070B10;
+    border: 1px solid rgba(0, 255, 156, 0.35);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), 0 0 34px rgba(0, 255, 156, 0.06);
+}
+
+.kali-terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.72rem 0.95rem;
+    background: #111820;
+    border-bottom: 1px solid var(--border);
+}
+
+.terminal-dot {
+    width: 8px;
+    height: 8px;
+    background: #1C5F46;
+    border-radius: 50%;
+}
+
+.terminal-dot:nth-child(2) {
+    background: #2ABF82;
+}
+
+.terminal-dot:nth-child(3) {
+    background: var(--accent);
+}
+
+.terminal-title {
+    margin-left: auto;
+    color: var(--muted);
+    font-family: var(--font-heading);
+    font-size: 0.64rem;
+}
+
+.kali-terminal-body {
+    overflow-x: auto;
+    padding: 1.1rem 1.15rem 1.3rem;
+    color: var(--text-soft);
+    font-family: var(--font-heading);
+    font-size: clamp(0.68rem, 1vw, 0.8rem);
+    line-height: 1.9;
+}
+
+.kali-terminal-body p {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.terminal-prompt {
+    color: var(--accent);
+}
+
+.terminal-path {
+    color: #6BFFC4;
+}
+
+.terminal-output {
+    color: var(--muted);
+}
+
+.terminal-ok {
+    color: var(--accent);
+}
+
 /* ---------- 7. TIÊU ĐỀ TRANG CON ---------- */
 .page-hero {
     position: relative;
@@ -597,6 +821,12 @@ a:focus-visible,
     display: block;
     width: 100%;
     border-radius: 14px;
+}
+
+/* Ảnh thật dùng trong trang giải thích: cắt đều 4:3 để khung không bị lệch */
+.diagram-frame--photo img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
 .diagram-badge {
@@ -1056,6 +1286,11 @@ a:focus-visible,
     .auth-side {
         border-right: 0;
     }
+
+    .kali-terminal {
+        max-width: 720px;
+        margin: 0 auto;
+    }
 }
 
 @media (max-width: 767.98px) {
@@ -1094,9 +1329,22 @@ a:focus-visible,
     .auth-form-wrap {
         padding: 2.25rem;
     }
+
+    .kali-section {
+        padding-bottom: 4rem;
+    }
+
+    .kali-panel {
+        border-radius: 20px;
+    }
 }
 
 @media (max-width: 575.98px) {
+    /* Giảm gutter lớn trên điện thoại để .row không tràn khỏi .container */
+    .container > .row.g-5 {
+        --bs-gutter-x: 1.5rem;
+    }
+
     .hero-carousel .carousel-item {
         height: 640px;
     }
@@ -1156,6 +1404,18 @@ a:focus-visible,
 
     .cta-panel .btn {
         width: 100%;
+    }
+
+    .kali-actions .btn {
+        width: 100%;
+    }
+
+    .kali-terminal-body {
+        font-size: 0.67rem;
+    }
+
+    .lab-alert {
+        font-size: 0.78rem;
     }
 
     .footer-bottom {

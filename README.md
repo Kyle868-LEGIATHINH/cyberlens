@@ -1,43 +1,85 @@
 # CyberLens
 
-### See how security works
+> **See how security works.**
 
-CyberLens is a beginner-friendly cybersecurity education website that explains how common and advanced security tools work through simple visuals, real photography, cards, and step-by-step guides. It also includes six interactive Cybersecurity Hub modules for threat awareness, safe practice, challenges, structured learning, quizzes, and command-line exercises.
+CyberLens is a student-built cybersecurity education platform that explains security tools through real photography, diagrams, guided lessons, and safe interactive labs.
 
-> Educational website — for academic purposes only.
+The project combines a 13-tool reference library with a six-module **Cybersecurity Hub**, allowing students to explore threat intelligence, test firewall and VPN concepts, solve CTF challenges, complete learning paths, take quizzes, and practise Linux commands without targeting real systems.
 
-## Overview
+> **Educational website — for academic purposes only.**
 
-Cybersecurity can feel difficult when every explanation is full of technical jargon. CyberLens breaks that barrier by introducing 13 security tools and showing what happens behind the screen.
+---
 
-The site starts with six essential tools, then moves into seven tools used in penetration testing, web application reviews, password auditing, and database testing. A large Kali Linux section explains how those tools are commonly organized inside a dedicated security distribution.
+## Contents
 
-The Cybersecurity Hub extends the site into a browser-based learning platform. It combines a labelled threat-intelligence dashboard, three safe simulators, a local CTF system, structured learning paths, a quiz engine, and a simulated Linux terminal.
+- [Project overview](#project-overview)
+- [Main features](#main-features)
+- [Pages](#pages)
+- [Cybersecurity Hub](#cybersecurity-hub)
+- [Tools covered](#tools-covered)
+- [Kali Linux section](#kali-linux-section)
+- [Live data and sample data](#live-data-and-sample-data)
+- [Safety boundaries](#safety-boundaries)
+- [Browser storage](#browser-storage)
+- [Technology](#technology)
+- [Project structure](#project-structure)
+- [Run locally](#run-locally)
+- [Testing](#testing)
+- [Limitations](#limitations)
+- [Image credits](#image-credits)
+- [Authorized use](#authorized-use)
+- [Educational disclaimer](#educational-disclaimer)
+- [Author](#author)
 
-The website is designed for students, beginners, and anyone who wants to understand the basic ideas behind network protection, privacy, malware detection, password security, and authorized security testing.
+---
 
-## Features
+## Project overview
+
+Cybersecurity can feel difficult when every explanation is full of jargon. CyberLens makes the subject easier to understand by showing what happens behind the screen.
+
+The website is designed for students, beginners, and anyone who wants to learn how network protection, privacy, malware detection, password security, and authorized security testing work.
+
+### Project status
+
+| Area | Status |
+| --- | --- |
+| Core homepage and tool library | Complete |
+| Tool explanations and Kali Linux guide | Complete |
+| Cybersecurity Hub — six modules | Complete |
+| Local progress and scoring | Complete |
+| Browser QA test suite | Complete |
+| Backend and production authentication | Not included |
+| Public deployment | Not configured |
+
+---
+
+## Main features
 
 - Dark, modern interface with a subtle hacker-inspired visual style.
-- Responsive layout for mobile, tablet, and desktop screens.
-- Three-slide hero carousel introducing key security topics.
-- Six essential tool cards and seven advanced tool cards with real photography.
+- Responsive layouts for desktop, tablet, and mobile.
+- Three-slide hero carousel introducing important security topics.
+- Six essential tool cards and seven advanced tool cards.
 - Step-by-step visual explanations for all 13 tools.
-- Dedicated sections for advanced tools and Kali Linux.
-- Clear authorized-lab warnings around tools that can affect real systems.
+- A large Kali Linux introduction below the advanced toolkit.
 - Shared navigation bar and footer across all pages.
-- Login and registration forms built with Bootstrap components.
+- Login and registration form demonstrations.
+- Responsive **Cybersecurity Hub** dropdown with six dedicated pages.
+- Live CISA KEV-tagged vulnerability records from the official NVD API.
+- Clearly labelled sample threat statistics, charts, map markers, and incidents.
+- Safe firewall, VPN, and port-scanning simulators.
+- Local CTF challenges with hints, validation, explanations, and scoring.
+- Structured learning paths with progress, bookmarks, and certificates.
+- Randomized cybersecurity quizzes with performance history.
+- Sandboxed Linux and Nmap command playground.
 - Keyboard-friendly navigation, visible focus states, and descriptive image text.
-- A responsive Cybersecurity Hub dropdown with six dedicated pages and active-page highlighting.
-- Threat Intelligence dashboard with live NVD/CISA-KEV records and clearly labelled sample statistics.
-- Interactive firewall, VPN, and virtual port-scanning simulators.
-- CTF challenges, learning paths, quizzes, and a safe command playground with local progress.
+
+---
 
 ## Pages
 
 | Page | Purpose |
 | --- | --- |
-| `index.html` | Homepage with the carousel, introduction, 13 tool cards, and Kali Linux panel. |
+| `index.html` | Homepage with the hero carousel, introduction, 13 tool cards, and Kali Linux section. |
 | `how-it-works.html` | Visual explanations of all 13 tools in numbered steps. |
 | `login.html` | Login form demonstration. |
 | `register.html` | Registration form demonstration. |
@@ -50,67 +92,95 @@ The website is designed for students, beginners, and anyone who wants to underst
 
 The login and registration pages are front-end demonstrations only. They do not submit, send, or store user information.
 
+---
+
 ## Cybersecurity Hub
 
-The **Cybersecurity Hub** item in the main navigation opens a dropdown containing all six modules:
+The **Cybersecurity Hub** navigation item opens a dropdown containing all six modules. It supports click-to-open, outside-click closing, Escape-to-close, active-page highlighting, and an expandable mobile layout.
 
-1. **Threat Intelligence** — filters recent CISA KEV-tagged records from the official NVD API and separates them from educational sample statistics.
-2. **Interactive Simulator** — create, edit, and delete firewall rules; trace ALLOW/BLOCK decisions; encrypt and decrypt a VPN payload with Web Crypto; scan a virtual host for OPEN, CLOSED, and FILTERED ports.
-3. **CTF Challenges** — 12 local network, web, Linux, and cryptography challenges with hints, flag validation, explanations, persistent scoring, and a browser-local leaderboard.
-4. **Learning Paths** — three paths, six courses, and twelve lessons with completion tracking, bookmarks, a personal dashboard, and printable internal certificates.
-5. **Cybersecurity Quiz** — 24 questions across networking, Linux, ethical hacking, and security tools, with randomized sessions, instant explanations, history, performance statistics, and a local leaderboard.
-6. **Command Playground** — a sandboxed Linux-style filesystem, supported shell commands, command manuals, guided exercises, and Nmap output limited to the virtual `10.10.10.0/24` network.
+### 1. Threat Intelligence
 
-The dropdown closes when clicking outside it or pressing Escape. On mobile, it expands inside the Bootstrap navbar and every link navigates to its own page.
+- Loads recent CISA KEV-tagged CVE records from the official NVD API.
+- Provides date-range and threat-category filters.
+- Displays attack category charts and a fourteen-day educational trend view.
+- Includes an illustrative global threat map.
+- Lists verified KEV records separately from teaching incidents.
+- Shows loading, error, cached-data, and empty states.
 
-## Live data and sample data
+### 2. Interactive Simulator
 
-The Threat Intelligence dashboard uses the official NVD API for live, CISA KEV-tagged vulnerability records:
+**Firewall Simulator**
 
-```text
-https://services.nvd.nist.gov/rest/json/cves/2.0
-```
+- Create, edit, delete, and insert firewall rules at a chosen priority.
+- Evaluate inbound and outgoing packets in priority order.
+- Display source and destination IP addresses, ports, protocols, and ALLOW/BLOCK decisions.
+- Trace packet processing one step at a time.
+- Persist rules in the current browser.
 
-The request asks for KEV-tagged CVEs published in the last 90 days. If NVD is unavailable, times out, or returns no records, the dashboard reports the problem and keeps any previously cached records visible. It does not relabel sample data as live information.
+**VPN Simulator**
 
-> **Important:** malware, phishing, ransomware totals, trend lines, map markers, and recent incidents are fixed educational examples. They are labelled **sample**, **illustrative**, or **not live telemetry** throughout the interface. Only NVD/KEV-tagged records are live API data.
+- Encrypt and decrypt a teaching payload with the browser Web Crypto API.
+- Display each transmission stage from client to VPN tunnel to server.
+- Compare ordinary traffic with VPN-protected traffic.
+- Explain why encryption hides payload contents but does not make someone anonymous.
 
-## Simulations and safety boundaries
+**Port Scanning Simulator**
 
-All interactive exercises run locally in the browser:
+- Scan a fictional virtual target only.
+- Display OPEN, CLOSED, and FILTERED port states.
+- Explain common ports and protocols.
+- Show the scan process step by step.
+- Support safe cancellation.
 
-- Firewall packets and port scans target fictional addresses only. There are no network requests to scanned targets.
-- The VPN demonstration uses the browser Web Crypto API with a non-secret teaching key. It must not be used for real secrets.
-- The Command Playground does not use `eval`, `Function`, a server shell, the File System API, or requests to external systems.
-- Nmap output is generated from predefined virtual data and never scans a real host.
+### 3. CTF Challenges
 
-These modules are teaching simulations, not production security tools.
+- 12 local challenges across network security, web security, Linux, and cryptography.
+- Beginner, Intermediate, and Advanced difficulty levels.
+- Interactive challenge briefs, hints, flag input, and automatic validation.
+- Detailed explanations after a correct submission.
+- Persistent score, solved challenges, and hint usage.
+- Browser-local leaderboard.
 
-## Browser storage
+### 4. Learning Paths
 
-There is no application backend. Progress and preferences are saved in the browser using `localStorage`:
+- Beginner, Intermediate, and Advanced paths.
+- Six structured courses and twelve lessons.
+- Lesson completion tracking and overall progress indicators.
+- Bookmark and favourite controls.
+- Personal learning dashboard.
+- Printable internal completion certificates.
 
-| Key | Data |
-| --- | --- |
-| `cyberlens.learner.v1` | Shared display name |
-| `cyberlens.lms.v1` | Lesson completion, bookmarks, and certificate records |
-| `cyberlens.ctf.v1` | Solved challenges, score, hints, and leaderboard |
-| `cyberlens.quiz.v1` | Quiz history and performance statistics |
-| `cyberlens.playground.v1` | Virtual filesystem, exercises, and command history |
-| `cyberlens.simulator.firewall.v1` | Saved firewall rules |
+### 5. Cybersecurity Quiz
 
-Clearing browser storage resets local progress. CTF answers, quiz answers, and leaderboard entries are client-side and inspectable; they must not be treated as tamper-proof or used as a real assessment system. A backend can replace this layer later.
+- 24 sample questions across networking, Linux, ethical hacking, and security tools.
+- Beginner, Intermediate, and Advanced questions.
+- Randomized question order and randomized answer positions.
+- Immediate validation and explanations.
+- Quiz history, scores, statistics, and a browser-local leaderboard.
+- Support for topic and difficulty parameters from LMS lessons.
 
-## Cybersecurity tools covered
+### 6. Command Playground
+
+- Simulated Linux filesystem with folders and virtual text files.
+- Supported commands: `ls`, `pwd`, `cd`, `mkdir`, `touch`, `cat`, `echo`, `clear`, `whoami`, `history`, `help`, `man`, and `nmap`.
+- `>` overwrite and `>>` append redirection for virtual files.
+- Educational command explanations and guided exercises.
+- Command history and reset controls.
+- Nmap simulation with `-sT`, `-sV`, and `-p` options.
+- Results are restricted to the predefined virtual `10.10.10.0/24` network.
+
+---
+
+## Tools covered
 
 ### Essential tools
 
-1. **Firewall** — filters incoming and outgoing network traffic.
+1. **Firewall** — filters incoming and outgoing network traffic using rules.
 2. **VPN** — creates an encrypted tunnel for private communication.
-3. **Antivirus** — scans files and behavior for known or suspicious threats.
+3. **Antivirus** — scans files and behaviour for known or suspicious threats.
 4. **Wireshark** — captures and analyzes network packets.
 5. **Nmap** — discovers hosts, open ports, and exposed services.
-6. **Password Manager** — stores and fills in strong passwords from an encrypted vault.
+6. **Password Manager** — stores and fills strong passwords from an encrypted vault.
 
 ### Advanced tools
 
@@ -122,52 +192,102 @@ Clearing browser storage resets local progress. CTF answers, quiz answers, and l
 12. **Gobuster** — discovers directories, files, and subdomains using wordlists.
 13. **SQLMap** — detects SQL injection weaknesses during an authorized database test.
 
+---
+
 ## Kali Linux section
 
-The homepage includes a large Kali Linux introduction below the advanced tool cards. It explains that Kali is a Debian-based distribution for penetration testing, digital forensics, and security research, and that it should be used in an isolated virtual machine with explicit permission.
+The homepage includes a large Kali Linux introduction below the advanced tool cards. It explains that Kali is a Debian-based distribution for penetration testing, digital forensics, and security research.
 
-The section uses a terminal-style visual and a large decorative “K” watermark created with CSS.
+The section also explains that Kali should be used in an isolated virtual machine with explicit permission. Its design uses a terminal-style panel and a large decorative “K” created with CSS.
 
-## Main homepage sections
+---
 
-| Section | Anchor |
+## Live data and sample data
+
+The Threat Intelligence dashboard uses the official NVD API:
+
+```text
+https://services.nvd.nist.gov/rest/json/cves/2.0
+```
+
+The request uses the `hasKev` parameter and requests KEV-tagged CVEs published in the previous 90 days.
+
+### What is live
+
+- CISA KEV-tagged CVE records returned by the official NVD API.
+- CVE identifiers, published dates, descriptions, severity where available, and NVD reference links.
+
+### What is sample data
+
+- Malware, phishing, ransomware, and “other” totals.
+- Relative attack-category bars.
+- The fourteen-day trend chart.
+- Global map markers.
+- Recent incident cards.
+
+These teaching figures are fixed examples. They are labelled **sample**, **illustrative**, or **not live telemetry** throughout the interface and must not be presented as current global attack statistics.
+
+If NVD is unavailable, times out, or returns no records, the dashboard reports the problem and keeps any previously cached KEV records visible. It does not relabel sample data as real-time information.
+
+---
+
+## Safety boundaries
+
+All interactive exercises run locally inside the browser:
+
+- Firewall packets and port scans use fictional addresses.
+- No scanner contacts a real external target.
+- The VPN demonstration uses a non-secret teaching key. Do not paste real passwords, tokens, or private data.
+- The Command Playground does not use `eval`, `Function`, a server shell, the File System API, or requests to external targets.
+- Nmap output is generated from predefined virtual data.
+- CTF and quiz systems are educational exercises, not certification exams.
+
+These modules are teaching simulations, not production security tools.
+
+---
+
+## Browser storage
+
+There is no application backend. Progress and preferences are saved with `localStorage`:
+
+| Key | Data |
 | --- | --- |
-| Homepage start | `#home` |
-| Introduction | `#about` |
-| Essential tools | `#tools` |
-| Advanced tools | `#advanced-tools` |
-| Kali Linux introduction | `#kali-linux` |
-| Contact and footer | `#contact` |
+| `cyberlens.learner.v1` | Shared display name |
+| `cyberlens.lms.v1` | Lesson completion, bookmarks, and certificate records |
+| `cyberlens.ctf.v1` | Solved challenges, score, hints, and leaderboard |
+| `cyberlens.quiz.v1` | Quiz history and performance statistics |
+| `cyberlens.playground.v1` | Virtual filesystem, exercises, and command history |
+| `cyberlens.simulator.firewall.v1` | Saved firewall rules |
 
-## Tech stack
+Clearing site data resets progress. Progress is specific to the current browser profile and is not synchronized between devices.
+
+CTF answers, quiz answers, and leaderboard entries are client-side and inspectable. They must not be treated as tamper-proof or used for real assessments.
+
+---
+
+## Technology
 
 - **HTML5** for semantic page structure.
 - **Vanilla CSS** for the custom visual design and responsive rules.
-- **Bootstrap 5.3.3** for the grid, navbar, carousel, cards, buttons, and forms.
+- **Vanilla JavaScript** for all interactive Hub modules.
+- **Bootstrap 5.3.3** for the grid, navbar, dropdowns, carousel, cards, buttons, forms, and modals.
 - **Bootstrap Icons 1.11.3** for interface icons.
 - **Google Fonts** with Fira Code for headings and Poppins for body text.
-- **Vanilla JavaScript** for the six Hub modules; no JavaScript framework or build step is used.
+- **Web Crypto API** for the local VPN demonstration.
+- **NVD REST API** for live CISA KEV-tagged vulnerability records.
 
-No build tools, package manager, or JavaScript framework is required.
+No JavaScript framework, build tool, or package manager is required to run the website.
 
-## Design system
-
-| Role | Color |
-| --- | --- |
-| Main background (60%) | `#0D1117` |
-| Cards and surfaces (30%) | `#161B22` |
-| Accent and buttons (10%) | `#00FF9C` |
-
-The layout follows a mobile-first responsive approach using Bootstrap’s container, row, and column system.
+---
 
 ## Project structure
 
 ```text
 cyberlens/
 ├── index.html
+├── how-it-works.html
 ├── login.html
 ├── register.html
-├── how-it-works.html
 ├── threat-intelligence.html
 ├── simulator.html
 ├── ctf.html
@@ -195,7 +315,17 @@ cyberlens/
     └── CREDITS.md
 ```
 
+---
+
 ## Run locally
+
+### Requirements
+
+- A modern browser with JavaScript, `localStorage`, and Web Crypto support.
+- Python 3 for a simple local HTTP server.
+- Node.js 20 or newer only when running the automated browser tests.
+
+### Steps
 
 1. Clone the repository:
 
@@ -203,63 +333,135 @@ cyberlens/
    git clone https://github.com/Kyle868-LEGIATHINH/cyberlens.git
    ```
 
-2. Open the project folder:
+2. Enter the project folder:
 
    ```bash
    cd cyberlens
    ```
 
-3. Start a simple local server:
+3. Start a local server:
 
    ```bash
-   python3 -m http.server 8000
+   python3 -m http.server 8000 --bind 127.0.0.1
    ```
 
-4. Open `http://localhost:8000` in your browser.
+4. Open:
 
-You can also open `index.html` directly, but a local server gives a more accurate preview.
+   ```text
+   http://127.0.0.1:8000
+   ```
+
+Using a local server is recommended because the Threat Intelligence page makes an API request and browser security rules can block network access when the site is opened directly with `file://`.
+
+---
 
 ## Testing
 
-Check JavaScript syntax:
+### JavaScript syntax
 
 ```bash
-for file in js/*.js tests/*.mjs; do node --check "$file" || exit 1; done
+for file in js/*.js tests/*.mjs; do
+  node --check "$file" || exit 1
+done
 ```
 
-The browser QA suite connects to a local server on port `8765` and a headless Chrome DevTools endpoint on port `9249`:
+### Automated browser QA
+
+The test harness expects:
+
+- The website on `http://127.0.0.1:8765/`
+- Headless Chrome DevTools on `http://127.0.0.1:9249/`
+
+Start the preview:
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Start headless Chrome in a second terminal, then run:
+Start headless Chrome in another terminal. On macOS:
+
+```bash
+'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  --headless=new \
+  --remote-debugging-port=9249 \
+  --user-data-dir=/private/tmp/cyberlens-cdp \
+  http://127.0.0.1:8765/index.html
+```
+
+On Linux, use the installed Chrome or Chromium executable in place of the macOS path.
+
+Run the tests:
 
 ```bash
 node tests/cyberlens-e2e.mjs
 ```
 
-The suite checks all pages, console errors, desktop and 390px mobile layouts, the Hub dropdown, live NVD/KEV loading, simulator behaviour, CTF validation, LMS progress, quiz logic, terminal commands, and preservation of the original carousel, tool cards, forms, and Kali Linux section.
+The suite checks:
+
+- All ten pages and their titles.
+- Console exceptions and warnings.
+- Desktop and 390px mobile overflow.
+- The Hub dropdown, outside-click closing, Escape closing, and active states.
+- Live NVD/KEV loading and filter behaviour.
+- Firewall rule CRUD, packet tracing, VPN stages, and virtual port states.
+- CTF validation, hints, persistence, and leaderboard.
+- LMS completion, bookmarking, and certificates.
+- Quiz filters, validation, scoring, and history.
+- Terminal commands, redirection, Nmap safety, history, and reset.
+- Preservation of the original carousel, tool cards, Kali section, login, and registration forms.
+
+Verified development run: **129 passed, 0 failed**.
+
+The live-data test requires outbound network access. The application itself includes an error and cached-data state when NVD is unavailable.
+
+---
+
+## Limitations
+
+- There is no backend or database in this version.
+- LMS, quiz, CTF, and firewall progress is stored only in the current browser.
+- CTF and quiz answers can be inspected in browser source code.
+- Login and registration are visual demonstrations.
+- Leaderboards are local to one browser profile.
+- Only NVD/KEV-tagged records are live; the other threat figures are clearly labelled samples.
+- The live threat feed depends on NVD availability and network access.
+- Public deployment is not configured in this repository.
+
+---
 
 ## Image credits
 
-The carousel and tool-card photographs come from [Pexels](https://www.pexels.com/license/) and are used under the Pexels license. Photographer names and source links are listed in [`images/CREDITS.md`](images/CREDITS.md).
+The carousel and tool-card photographs come from [Pexels](https://www.pexels.com/license/) and are used under the Pexels license.
 
-The explanatory diagrams in the `images/` folder were created for this project.
+Photographer names and source links are listed in [`images/CREDITS.md`](images/CREDITS.md).
+
+The explanatory diagrams and interface illustrations in the `images/` folder were created for this project.
+
+---
 
 ## Authorized use
 
-The advanced guides are educational descriptions, not attack instructions. Metasploit, Burp Suite, John the Ripper, Hashcat, OWASP ZAP, Gobuster, and SQLMap can disrupt real systems or expose private data. Use them only on your own virtual machines, deliberately vulnerable practice labs, or systems for which you have written permission.
+The advanced guides are educational descriptions, not attack instructions. Metasploit, Burp Suite, John the Ripper, Hashcat, OWASP ZAP, Gobuster, and SQLMap can disrupt real systems or expose private data.
 
-CyberLens does not include exploit payloads, stolen hashes, scan commands, dumps of live data, or instructions for targeting third parties.
+Use these tools only on:
 
-The Threat Intelligence page displays live public vulnerability metadata from NVD and clearly labelled teaching samples. The simulators and Command Playground never contact scan targets or execute system commands.
+- Systems you own.
+- Deliberately vulnerable practice labs.
+- Systems for which you have written permission.
+
+CyberLens does not include exploit payloads, stolen hashes, scan commands for third parties, dumps of live data, or instructions for targeting systems without authorization.
+
+The Threat Intelligence page displays public vulnerability metadata from NVD and clearly labelled teaching samples. The simulators and Command Playground never contact scan targets or execute system commands.
+
+---
 
 ## Educational disclaimer
 
-CyberLens is a student project created for learning and academic presentation. It is not a security product, does not provide professional security advice, and should not be used as a replacement for real security tools.
+CyberLens is a student project created for learning and academic presentation. It is not a security product, does not provide professional security advice, and should not be used as a replacement for real security tools or training.
 
 All tool names and trademarks belong to their respective owners.
+
+---
 
 ## Author
 

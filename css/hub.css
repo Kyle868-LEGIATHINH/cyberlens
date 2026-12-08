@@ -2326,3 +2326,17 @@
         animation: none;
     }
 }
+
+/* ---------- LEARNING PAGE FIXES ---------- */
+.lms-course-card .hub-badge { align-self: flex-start; }
+.lms-lesson-title { min-height: 44px; }
+.lms-bookmark { flex-basis: 44px; width: 44px; height: 44px; }
+#lms-course-detail, #lms-lesson-view { scroll-margin-top: 90px; }
+.lms-stats .hub-stat { background: none; border: 0; border-radius: 0; box-shadow: none; }
+.lms-stats .hub-stat::after { display: none; }
+.lms-stats .hub-stat-value { color: #fff; }
+.lms-stats .hub-stat-head i { color: var(--accent); }
+@media (max-width: 991.98px) {
+    .cyber-navbar .hub-toggle { justify-content: flex-start; gap: 8px; }
+    .cyber-navbar .hub-toggle::after { margin-left: 0; }
+}

@@ -121,18 +121,18 @@
                             <span class="hub-chip hub-chip--accent" id="lms-path-count">0 paths complete</span>
                         </div>
                         <div class="hub-panel-body">
-                            <div class="hub-stats">
+                            <div class="hub-stats lms-stats">
                                 <article class="hub-stat">
                                     <div class="hub-stat-head"><span>Lessons</span><i class="bi bi-journal-check" aria-hidden="true"></i></div>
                                     <strong class="hub-stat-value" id="lms-completed-count">0</strong>
                                     <span class="hub-stat-label" id="lms-total-lessons">of 12 complete</span>
                                 </article>
-                                <article class="hub-stat hub-stat--cyan">
+                                <article class="hub-stat">
                                     <div class="hub-stat-head"><span>Overall</span><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></div>
                                     <strong class="hub-stat-value" id="lms-overall-percent">0%</strong>
                                     <span class="hub-stat-label">Across all paths</span>
                                 </article>
-                                <article class="hub-stat hub-stat--warning">
+                                <article class="hub-stat">
                                     <div class="hub-stat-head"><span>Bookmarks</span><i class="bi bi-bookmark-star" aria-hidden="true"></i></div>
                                     <strong class="hub-stat-value" id="lms-bookmark-count">0</strong>
                                     <span class="hub-stat-label">Saved lessons</span>
@@ -190,7 +190,8 @@
             <div class="lms-course-grid" id="lms-course-grid"></div>
             <div class="hub-empty is-hidden mt-3" id="lms-course-empty">
                 <i class="bi bi-journal-x" aria-hidden="true"></i>
-                <p>No courses match the current filter. Clear the search or bookmarks filter.</p>
+                <p id="lms-empty-text">No courses match the current filter.</p>
+                <button class="btn btn-outline-accent" type="button" id="lms-clear-filters">Clear filters</button>
             </div>
 
             <!-- Chi tiết khóa học được tạo bằng JavaScript -->
@@ -255,7 +256,7 @@
                     A student project that turns cybersecurity concepts into simple, visual explanations.
                 </p>
                 <div class="social-links mt-3">
-                    <a href="#" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="https://github.com/Kyle868-LEGIATHINH/cyberlens" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
                     <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
                     <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
                     <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>

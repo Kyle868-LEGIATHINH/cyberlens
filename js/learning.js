@@ -548,6 +548,10 @@
         });
 
         elements.courseEmpty.classList.toggle("is-hidden", courses.length > 0);
+        document.getElementById("lms-empty-text").textContent =
+            state.bookmarkedOnly && !Object.keys(state.bookmarks).length
+                ? "No items saved yet."
+                : "No courses match the current filter.";
         elements.courseGrid.innerHTML = courses.map((course) => {
             const progress = courseProgress(course);
             return `
@@ -595,7 +599,8 @@
             renderLessonView(lessonId);
         }
         window.setTimeout(() => {
-            elements.courseDetail.scrollIntoView({ behavior: "smooth", block: "start" });
+            const target = lessonId ? document.getElementById("lms-lesson-view") : elements.courseDetail;
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 60);
     }
 
@@ -881,6 +886,15 @@
             elements.bookmarkFilter.classList.toggle("btn-hub-ghost", !state.bookmarkedOnly);
             elements.bookmarkFilter.setAttribute("aria-pressed", state.bookmarkedOnly ? "true" : "false");
             renderCourses();
+        });
+
+        document.getElementById("lms-clear-filters").addEventListener("click", () => {
+            elements.search.value = "";
+            state.search = "";
+            if (state.bookmarkedOnly) {
+                elements.bookmarkFilter.click();
+            }
+            document.querySelector('[data-path-filter="all"]').click();
         });
 
         elements.courseGrid.addEventListener("click", (event) => {

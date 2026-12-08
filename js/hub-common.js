@@ -125,7 +125,7 @@
         toast.className = `hub-toast hub-toast--${type || "info"}`;
         toast.setAttribute("role", "status");
         toast.textContent = message;
-        region.appendChild(toast);
+        region.replaceChildren(toast);
 
         window.setTimeout(() => {
             toast.classList.add("is-leaving");
